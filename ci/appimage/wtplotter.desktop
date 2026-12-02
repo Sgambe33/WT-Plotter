@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WT Plotter
+Comment=War Thunder replay viewer
+Exec=wtplotter
+Icon=wtplotter
+Categories=Game;Utility;
+Terminal=false

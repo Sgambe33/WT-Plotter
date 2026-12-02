@@ -1,205 +1,230 @@
+// WT Plotter: War Thunder replay viewer.
+
+#include <cstdlib>
+#include <ctime>
+#include <filesystem>
+#include <iostream>
+
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h> // WinMain for the console-less Windows build
+#include <curl/curl.h>
+
 #include "imgui.h"
 #include "imgui_impl_sdl3.h"
 #include "imgui_impl_sdlrenderer3.h"
-#include <SDL3/SDL.h>
+
+#ifdef WTPLOTTER_HAS_DISCORD
 #define DISCORDPP_IMPLEMENTATION
-#include <iostream>
 #include "discordpp.h"
-#include "libs/sqlite3/sqlite3.h"
-#include "src/logger.h"
+#endif
+
+#include "src/app_paths.h"
 #include "src/app_state.h"
-#include "src/constants.h"
+#include "src/data_update.h"
+#include "src/gui_replay_common.h"
+#include "src/gui_windows.h"
+#include "src/i18n.h"
+#include "src/logger.h"
 #include "src/preferences.h"
+#include "src/replay_db.h"
 #include "src/replay_manager.h"
 #include "src/rpc_manager.h"
-#include "src/tray_support.h"
-#include "src/gui_windows.h"
+#include "src/server_replay.h"
 #include "src/telemetry_thread.h"
+#include "src/tray_support.h"
 
-ImFont *g_WtSymbolsFont = nullptr;
+namespace {
+    constexpr uint64_t DISCORD_APPLICATION_ID = 1338259195455344650;
+    constexpr auto TELEMETRY_POLL_INTERVAL = std::chrono::milliseconds(2000);
 
-constexpr uint64_t APPLICATION_ID = 1338259195455344650;
-extern Uint32 EVENT_TELEMETRY_UPDATED;
-
-
-void InitAppFolder() {
-    const char *documents_path = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
-    if (documents_path == nullptr) {
-        app_log::error("Failed to get user documents folder: " + std::string(SDL_GetError()));
-        return;
+    void UseExecutableFolderForAssets() {
+        const char *base = SDL_GetBasePath(); // UTF-8
+        if (!base) return;
+        std::error_code ec;
+        const std::filesystem::path exeDir(reinterpret_cast<const char8_t *>(base));
+        if (!std::filesystem::exists("assets", ec) && std::filesystem::exists(exeDir / "assets", ec))
+            std::filesystem::current_path(exeDir, ec);
     }
 
-    const std::filesystem::path documents_dir = documents_path;
-    const std::filesystem::path app_folder = documents_dir / "wtplotter/plots";
-    if (!std::filesystem::exists(app_folder)) {
-        create_directories(app_folder);
+    void OpenReplayDatabase() {
+        const std::filesystem::path dbFile = AppDataFolder() / "replays.sqlite3";
+        std::string error;
+        if (replay_db::Open(dbFile, &error)) app_log::info("Opened replay database " + PathToUtf8(dbFile));
+        else app_log::error("Failed to open replay database: " + error);
     }
-}
 
-void InitSQLiteDB() {
-    const char *documents_path = SDL_GetUserFolder(SDL_FOLDER_DOCUMENTS);
-    if (documents_path == nullptr) {
-        app_log::error("Failed to get user documents folder: " + std::string(SDL_GetError()));
-        return;
-    }
-    const std::filesystem::path documents_dir = documents_path;
-    const std::filesystem::path db_path = documents_dir / "wtplotter/replays.sqlite3";
-    if (!std::filesystem::exists(db_path)) {
-        sqlite3 *db;
-        int rc = sqlite3_open(reinterpret_cast<const char *>(absolute(db_path).c_str()), &db);
-        if( rc ) {
-            app_log::error("Failed to open database: " + std::string(SDL_GetError()));
-            return;
-        }
-        for (std::string statement : Constants::SQLITE_TABLES_DEFINITIONS) {
-            rc = sqlite3_exec(db, statement.c_str(), nullptr, nullptr, nullptr);
-            if (rc != SQLITE_OK) {
-                app_log::error("Failed to create tables: " + std::string(sqlite3_errmsg(db)));
-                sqlite3_close(db);
-                return;
-            }
-            app_log::info("SQLITE tables created");
-        }
-        app_log::info("Opened database successfully");
-        sqlite3_close(db);
-    }
-}
+    // ImGui's default font is ASCII-only: merge fonts for other scripts and the game's icons
+    void LoadFonts(ImGuiIO &io) {
+        ImFontConfig baseConfig;
+        baseConfig.OversampleH = 1;
+        baseConfig.OversampleV = 1;
+        io.Fonts->AddFontDefault(&baseConfig);
 
+        const auto merge = [&io](const std::filesystem::path &path) {
+            std::error_code ec;
+            if (!std::filesystem::exists(path, ec)) return false;
+            ImFontConfig config;
+            config.MergeMode = true;
+            config.OversampleH = 1;
+            config.OversampleV = 1;
+            return io.Fonts->AddFontFromFileTTF(PathToUtf8(path).c_str(), 0.0f, &config) != nullptr;
+        };
+        merge("assets/fonts/DroidSans.ttf");  // accented Latin, Greek, Cyrillic
+        merge("assets/fonts/wt_symbols.ttf"); // game icons (U+2400-26FF, U+F0xx)
+
+        // CJK and Hangul fonts come from the OS
+#ifdef _WIN32
+        const char *windowsDir = std::getenv("WINDIR");
+        const std::filesystem::path fontsDir = std::filesystem::path(windowsDir ? windowsDir : "C:/Windows") / "Fonts";
+        const std::filesystem::path cjkFonts[] = {fontsDir / "msyh.ttc", fontsDir / "simsun.ttc", fontsDir / "YuGothR.ttc"};
+        const std::filesystem::path hangulFonts[] = {fontsDir / "malgun.ttf", fontsDir / "gulim.ttc"};
+#else
+        const std::filesystem::path cjkFonts[] = {
+            "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+        };
+        const std::filesystem::path hangulFonts[] = {"/usr/share/fonts/truetype/nanum/NanumGothic.ttf"};
+#endif
+        for (const auto &path: cjkFonts)
+            if (merge(path)) break;
+        for (const auto &path: hangulFonts)
+            if (merge(path)) break;
+    }
+
+    void StartRichPresence() {
+#ifdef WTPLOTTER_HAS_DISCORD
+        if (!g_AppState.prefs.enableDiscordRichPresence) return;
+        app_log::info("Initializing Discord SDK...");
+        g_AppState.discordClient = std::make_shared<discordpp::Client>();
+        g_AppState.discordClient->SetApplicationId(DISCORD_APPLICATION_ID);
+        auto &activity = g_AppState.discordActivity;
+        activity.SetApplicationId(DISCORD_APPLICATION_ID);
+        activity.SetType(discordpp::ActivityTypes::Playing);
+        activity.SetName(g_AppState.activityName);
+        g_AppState.discordParty.SetId("crew");
+        g_AppState.discordAssets.SetLargeImage(g_AppState.presenceImageKey);
+        activity.SetAssets(g_AppState.discordAssets);
+        g_AppState.discordTimestamps.SetStart(static_cast<uint64_t>(std::time(nullptr)));
+        activity.SetTimestamps(g_AppState.discordTimestamps);
+        g_AppState.discordClient->UpdateRichPresence(activity, [](const discordpp::ClientResult &result) {
+            if (result.Successful()) app_log::info("Rich Presence updated successfully");
+            else app_log::error("Rich Presence update failed: " + result.Error());
+        });
+#else
+        app_log::info("Built without the Discord Social SDK: Rich Presence is disabled");
+#endif
+    }
+
+    void SetUpImGui(SDL_Window *window, SDL_Renderer *renderer) {
+        IMGUI_CHECKVERSION();
+        ImGui::CreateContext();
+        ImGuiIO &io = ImGui::GetIO();
+        io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+        io.Fonts->TexMaxWidth = 512;
+        LoadFonts(io);
+        ImGui::StyleColorsDark();
+
+        ImGuiStyle &style = ImGui::GetStyle();
+        style.Colors[ImGuiCol_WindowBg].w = 1.0f;
+        style.Colors[ImGuiCol_ChildBg].w = 1.0f;
+        style.Colors[ImGuiCol_PopupBg].w = 1.0f;
+        style.Colors[ImGuiCol_MenuBarBg].w = 1.0f;
+
+        ImGui_ImplSDL3_InitForSDLRenderer(window, renderer);
+        ImGui_ImplSDLRenderer3_Init(renderer);
+    }
+
+    void DrawAllWindows() {
+        DrawStatusBar(); // must come before the dock space
+        ImGui::DockSpaceOverViewport(static_cast<ImGuiID>(1), ImGui::GetMainViewport());
+        DrawMenuBar();
+        DrawReplaysWindow();
+        DrawDetailsWindow();
+        DrawPlayerWindow();
+        DrawPlaybackWindow();
+        DrawRichPresenceWindow();
+        DrawAboutDialog();
+        DrawPreferencesDialog();
+    }
+} // namespace
 
 int main(int, char *[]) {
-    if (!app_log::init()) {
-        std::cerr << "Logger initialization failed\n";
-    }
+    UseExecutableFolderForAssets();
+    curl_global_init(CURL_GLOBAL_DEFAULT); // before any thread uses curl
+    if (!app_log::init(AppDataFolder() / "logs" / "wt_plotter.log")) std::cerr << "Logger initialization failed\n";
 
-    InitAppFolder();
-    InitSQLiteDB();
+    std::error_code ec;
+    std::filesystem::create_directories(AppDataFolder() / "plots", ec);
+    OpenReplayDatabase();
     LoadPreferences(g_AppState.prefs);
+    i18n::SetLanguage(g_AppState.prefs.language);
+    SetNamesLanguage(g_AppState.prefs.language);
+    data_update::CheckInBackground();
+    StartRichPresence();
 
-    //Setup discord only if the user wants
-    if (g_AppState.prefs.enableDiscordRichPresence) {
-        app_log::info("Initializing Discord SDK...");
-        g_AppState.client = std::make_shared<discordpp::Client>();
-        g_AppState.client->SetApplicationId(APPLICATION_ID);
-        g_AppState.rpc_activity.SetApplicationId(APPLICATION_ID);
-        g_AppState.rpc_activity.SetType(discordpp::ActivityTypes::Playing);
-        g_AppState.rpc_activity.SetName(g_AppState.activityName);
-        g_AppState.rpc_party.SetId("crew");
-        g_AppState.rpc_assets.SetLargeImage("logowt_stripe_flat");
-        g_AppState.rpc_activity.SetAssets(g_AppState.rpc_assets);
-        g_AppState.rpc_timestamps.SetStart(time(nullptr));
-        g_AppState.rpc_activity.SetTimestamps(g_AppState.rpc_timestamps);
+    // Join the data update thread before returning
+    const auto fail = [](const char *what) {
+        app_log::error(std::string(what) + " failed: " + SDL_GetError());
+        data_update::Stop();
+        replay_db::Close();
+        SDL_Quit();
+        app_log::shutdown();
+        return 1;
+    };
+    if (!SDL_Init(SDL_INIT_VIDEO)) return fail("SDL_Init");
+    const float displayScale = SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
+    SDL_Window *window = SDL_CreateWindow("WT Plotter", static_cast<int>(600 * displayScale), static_cast<int>(480 * displayScale),
+                                          SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY);
+    if (!window) return fail("SDL_CreateWindow");
+    SDL_Renderer *renderer = SDL_CreateRenderer(window, nullptr);
+    if (!renderer) return fail("SDL_CreateRenderer");
+    g_AppState.renderer = renderer;
+    const bool vsync = SDL_SetRenderVSync(renderer, 1);
+    if (!vsync) app_log::warn(std::string("VSync unavailable, pacing frames with a timer: ") + SDL_GetError());
 
-        g_AppState.client->UpdateRichPresence(g_AppState.rpc_activity, [](const discordpp::ClientResult &result) {
-            if (result.Successful()) {
-                app_log::info("Rich Presence updated successfully");
-            } else {
-                app_log::error("Rich Presence update failed: " + result.Error());
-            }
-        });
-    }
-
-    // Game telemetry thread setup
-    TelemetryManager telemetry_manager;
-    telemetry_manager.Start(std::chrono::milliseconds(2000), [](const TelemetryUpdate &update) {
-        SDL_Event event;
-        event.type = EVENT_TELEMETRY_UPDATED;
+    const Uint32 telemetryEvent = SDL_RegisterEvents(1);
+    TelemetryManager telemetry;
+    telemetry.Start(TELEMETRY_POLL_INTERVAL, [telemetryEvent](const TelemetryUpdate &) {
+        SDL_Event event{};
+        event.type = telemetryEvent;
         SDL_PushEvent(&event);
     });
 
-    // Setup SDL
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
-        app_log::error(std::string("SDL_Init failed: ") + SDL_GetError());
-        app_log::shutdown();
-        return 1;
-    }
-
-    // Create window with SDL_Renderer graphics context
-    float main_scale = SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
-    constexpr auto window_flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY;
-    SDL_Window *window = SDL_CreateWindow("WT Plotter",static_cast<int>(600 * main_scale), static_cast<int>(480 * main_scale), window_flags);
-    if (window == nullptr) {
-        app_log::error(std::string("SDL_CreateWindow failed: ") + SDL_GetError());
-        app_log::shutdown();
-        return -1;
-    }
-
-    // Create SDL_Renderer
-    SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
-    if (renderer == nullptr) {
-        app_log::error(std::string("SDL_CreateRenderer failed: ") + SDL_GetError());
-        app_log::shutdown();
-        return -1;
-    }
-
-    // Store renderer in AppState for texture loading
-    g_AppState.renderer = renderer;
-
     LoadReplaysFromDisk();
-
-    // Setup Dear ImGui context
-    IMGUI_CHECKVERSION();
-    ImGui::CreateContext();
-    ImGuiIO &io = ImGui::GetIO();
-    (void) io;
-    io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-    // Optimize font atlas for lower memory usage
-    ImFontConfig font_config;
-    font_config.OversampleH = 1; // Default is 3
-    font_config.OversampleV = 1; // Default is 1
-    io.Fonts->AddFontDefault(&font_config);
-    io.Fonts->TexMaxWidth = 512; // Smaller texture atlas
-    g_WtSymbolsFont = io.Fonts->AddFontFromFileTTF("assets/fonts/wt_symbols.ttf", 16.0f);
-    ImGui::StyleColorsDark();
-
-    // DISABLE WINDOW TRANSPARENCY
-    ImGuiStyle &style = ImGui::GetStyle();
-    style.Colors[ImGuiCol_WindowBg].w = 1.0f; // Window background fully opaque
-    style.Colors[ImGuiCol_ChildBg].w = 1.0f; // Child window background fully opaque
-    style.Colors[ImGuiCol_PopupBg].w = 1.0f; // Popup background fully opaque
-    style.Colors[ImGuiCol_MenuBarBg].w = 1.0f; // Menu bar background fully opaque
-
-    // Setup Platform/Renderer backends
-    ImGui_ImplSDL3_InitForSDLRenderer(window, renderer);
-    ImGui_ImplSDLRenderer3_Init(renderer);
-
+    StartReplayParser();
+    server_replay::Start();
+    SetUpImGui(window, renderer);
     TraySupport::Init(window);
 
-    // Main loop
-    bool done = false;
-    while (!done) {
+    bool quit = false;
+    while (!quit) {
         TraySupport::Poll();
-        if (TraySupport::ConsumeQuitRequest()) {
-            done = true;
-        }
-
+        if (TraySupport::ConsumeQuitRequest()) quit = true;
+#ifdef WTPLOTTER_HAS_DISCORD
         discordpp::RunCallbacks();
-        // Poll and handle events
-        bool needsContinuousUpdate = g_AppState.isPlaying || (g_AppState.listMode == AppState::ListMode::Loading);
-        Sint32 timeout_ms = needsContinuousUpdate ? 16 : 250;
-
+#endif
+        // Redraw continuously only while something changes on its own
+        const auto dataUpdate = data_update::CurrentStatus().state;
+        const bool shown = !(SDL_GetWindowFlags(window) & (SDL_WINDOW_HIDDEN | SDL_WINDOW_MINIMIZED));
+        const bool animating = shown && (g_AppState.isPlaying || IsReplayParserBusy() || server_replay::Busy() ||
+                                         dataUpdate == data_update::Status::State::Checking ||
+                                         dataUpdate == data_update::Status::State::Downloading);
+        const Uint64 frameStart = SDL_GetTicksNS();
         SDL_Event event;
-        if (SDL_WaitEventTimeout(&event, timeout_ms)) {
+        if (animating ? SDL_PollEvent(&event) : SDL_WaitEventTimeout(&event, 250)) {
             do {
                 ImGui_ImplSDL3_ProcessEvent(&event);
-                if (event.type == SDL_EVENT_QUIT)
-                    done = true;
-                if (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED && event.window.windowID == SDL_GetWindowID(window)) {
-                    TraySupport::HandleWindowClose();
-                }
-                if (event.type == EVENT_TELEMETRY_UPDATED) {
-                    TelemetryUpdate telemetry_update;
-                    bool has_update = false;
-                    while (telemetry_manager.TryPopUpdate(telemetry_update)) {
-                        has_update = true;
-                    }
-                    if (has_update) {
-                        if (g_AppState.prefs.enableDiscordRichPresence && g_AppState.client) {
-                            UpdateRPC(&telemetry_update);
-                        }
-                        Gui_OnTelemetryUpdate(telemetry_update);
-                        g_AppState.telemetryPositions.insert(g_AppState.telemetryPositions.end(), telemetry_update.positions.begin(), telemetry_update.positions.end());
-                    }
+                if (event.type == SDL_EVENT_QUIT) quit = true;
+                if (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED && event.window.windowID == SDL_GetWindowID(window))
+                    TraySupport::HandleWindowClose(); // hides to the tray on Windows, quits elsewhere
+                if (event.type == telemetryEvent) {
+                    TelemetryUpdate latest;
+                    bool any = false;
+                    while (telemetry.TryPopUpdate(latest)) any = true;
+                    if (any) UpdateRichPresence(latest);
                 }
             } while (SDL_PollEvent(&event));
         }
@@ -207,56 +232,38 @@ int main(int, char *[]) {
         ImGui_ImplSDLRenderer3_NewFrame();
         ImGui_ImplSDL3_NewFrame();
         ImGui::NewFrame();
-        ImGui::DockSpaceOverViewport((ImGuiID) 1, ImGui::GetMainViewport());
-
-        // Menu bar
-        Gui_MenuBar();
-
-        // Windows
-        Gui_ReplaysWindow();
-        Gui_DetailsWindow();
-        Gui_PlaybackWindow();
-        Gui_DiscordRichPresence();
-        Gui_TelemetryMapWindow();
-        Gui_AboutDialog();
-        Gui_PreferencesDialog();
-        //ImGui::ShowMetricsWindow();
-
-
-        // Simulate loading progress
-        if (g_AppState.listMode == AppState::ListMode::Loading) {
-            g_AppState.loadingProgress += 0.01f;
-        }
-
-        // Rendering
+        DrawAllWindows();
         ImGui::Render();
+        const ImGuiIO &io = ImGui::GetIO();
         SDL_SetRenderScale(renderer, io.DisplayFramebufferScale.x, io.DisplayFramebufferScale.y);
-        SDL_SetRenderDrawColor(renderer, static_cast<Uint8>(0.45f * 255), static_cast<Uint8>(0.55f * 255), static_cast<Uint8>(0.60f * 255), 255);
+        SDL_SetRenderDrawColor(renderer, 114, 140, 153, 255);
         SDL_RenderClear(renderer);
         ImGui_ImplSDLRenderer3_RenderDrawData(ImGui::GetDrawData(), renderer);
         SDL_RenderPresent(renderer);
-
+        if (!vsync && animating) {
+            const SDL_DisplayMode *mode = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(window));
+            const float hz = mode && mode->refresh_rate > 0.0f ? mode->refresh_rate : 60.0f;
+            const auto frameNs = static_cast<Uint64>(1e9 / hz);
+            const Uint64 elapsed = SDL_GetTicksNS() - frameStart;
+            if (elapsed < frameNs) SDL_DelayPrecise(frameNs - elapsed);
+        }
     }
 
-    // Clean up RPC texture
-    if (g_AppState.replay_details_map_preview) {
-        SDL_DestroyTexture(g_AppState.replay_details_map_preview);
-    }
-    if (g_AppState.telemetryMapTexture) {
-        SDL_DestroyTexture(g_AppState.telemetryMapTexture);
-    }
+    telemetry.Stop();
+    data_update::Stop();
+    server_replay::Stop();
+    StopReplayParser();
+    replay_db::Close();
 
+    if (g_AppState.presenceImageTexture) SDL_DestroyTexture(g_AppState.presenceImageTexture);
+    gui_replay::ReleaseMapTextures();
     ImGui_ImplSDLRenderer3_Shutdown();
     ImGui_ImplSDL3_Shutdown();
     ImGui::DestroyContext();
-
     TraySupport::Shutdown();
-
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-
     app_log::shutdown();
-
     return 0;
 }

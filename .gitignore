@@ -12,5 +12,4 @@ cookie.txt
 
 __pycache__/
 sessions.txt
-tools/*_ids.txt
-tools/*_ids.jsonl
+tools/

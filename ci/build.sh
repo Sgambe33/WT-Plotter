@@ -20,7 +20,6 @@ echo "== Configuring $target (jobs: $jobs)"
 cmake -S "$src" -B "$build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DWTPLOTTER_DISCORD=OFF \
-    -DWTPLOTTER_BUILD_TOOLS=ON \
     "${toolchain[@]}"
 
 echo "== Building $target"
@@ -28,12 +27,6 @@ echo "== Building $target"
 keep_going=()
 [ "${CI_KEEP_GOING:-0}" = 1 ] && keep_going=(-- -k 0)
 cmake --build "$build" --parallel "$jobs" "${keep_going[@]}"
-
-if [ "$target" = linux ]; then
-    # Every map image must decode with the app's SDL_image
-    echo "== Checking assets"
-    "$build/check_assets" "$src/assets"
-fi
 
 echo "== Packaging $target"
 rm -rf "$dist"

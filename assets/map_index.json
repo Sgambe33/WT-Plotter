@@ -1,0 +1,3924 @@
+{
+ "maps": [
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    105.0,
+    97.0,
+    83.0
+   ],
+   "image": "air_afghan_map",
+   "kind": "map",
+   "level": "air_afghan",
+   "phash": "cc79230edcf18d34"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    128.0,
+    107.0,
+    76.0
+   ],
+   "image": "air_africa_desert_map",
+   "kind": "map",
+   "level": "air_africa_desert",
+   "phash": "c5c04b3be47d816d"
+  },
+  {
+   "bounds": [
+    -131072.0,
+    -131072.0,
+    131072.0,
+    131072.0
+   ],
+   "color": [
+    98.0,
+    89.0,
+    68.0
+   ],
+   "image": "air_archipelago_map",
+   "kind": "map",
+   "level": "air_archipelago",
+   "phash": "d99395b0e46d0be8"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    38.0,
+    42.0,
+    30.0
+   ],
+   "image": "air_denmark_map",
+   "kind": "map",
+   "level": "air_denmark",
+   "phash": "b34ee39180e7e899"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    20.0,
+    28.0,
+    54.0
+   ],
+   "image": "air_equatorial_island_map",
+   "kind": "map",
+   "level": "air_equatorial_island",
+   "phash": "8cdf63689b328c69"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    37.0,
+    61.0,
+    77.0
+   ],
+   "image": "air_falklands_map",
+   "kind": "map",
+   "level": "air_falklands",
+   "phash": "942669d986acd177"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    71.0,
+    62.0,
+    48.0
+   ],
+   "image": "air_grand_canyon_map",
+   "kind": "map",
+   "level": "air_grand_canyon",
+   "phash": "f83dd84c2bc46c96"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    88.0,
+    93.0,
+    94.0
+   ],
+   "image": "air_israel_map",
+   "kind": "map",
+   "level": "air_israel",
+   "phash": "a5325295a5a95bb5"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    45.0,
+    48.0,
+    26.0
+   ],
+   "image": "air_kamchatka_map",
+   "kind": "map",
+   "level": "air_kamchatka",
+   "phash": "8cbdf157678424ac"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    107.0,
+    113.0,
+    111.0
+   ],
+   "image": "air_ladoga_map",
+   "kind": "map",
+   "level": "air_ladoga",
+   "phash": "a561719acb2c69d3"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    69.0,
+    84.0,
+    38.0
+   ],
+   "image": "air_mysterious_valley_map",
+   "kind": "map",
+   "level": "air_mysterious_valley",
+   "phash": "a26b692f7c951e06"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    78.0,
+    80.0,
+    68.0
+   ],
+   "image": "air_normandy_map",
+   "kind": "map",
+   "level": "air_normandy",
+   "phash": "a1671b8a53b6274d"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    34.0,
+    41.0,
+    29.0
+   ],
+   "image": "air_pyrenees_map",
+   "kind": "map",
+   "level": "air_pyrenees",
+   "phash": "b4b12a129ffdc3a0"
+  },
+  {
+   "bounds": [
+    -5460.0,
+    -5460.0,
+    5460.0,
+    5460.0
+   ],
+   "color": [
+    52.0,
+    63.0,
+    54.0
+   ],
+   "image": "air_race_phiphi_islands_map",
+   "kind": "map",
+   "level": "air_race_phiphi_islands",
+   "phash": "856a7a9e3fb0c831"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    64.0,
+    62.0,
+    66.0
+   ],
+   "image": "air_skyscraper_city_map",
+   "kind": "map",
+   "level": "air_skyscraper_city",
+   "phash": "bc0fc5aa71559694"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    112.0,
+    116.0,
+    86.0
+   ],
+   "image": "air_smolensk_map",
+   "kind": "map",
+   "level": "air_smolensk",
+   "phash": "981ab4a727f19666"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    33.0,
+    61.0,
+    90.0
+   ],
+   "image": "air_south_eastern_city_map",
+   "kind": "map",
+   "level": "air_south_eastern_city",
+   "phash": "832fbd7cda134701"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    56.0,
+    65.0,
+    40.0
+   ],
+   "image": "air_southeastern_cliffs_map",
+   "kind": "map",
+   "level": "air_southeastern_cliffs",
+   "phash": "dbd81406c77b5a4a"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    103.0,
+    108.0,
+    64.0
+   ],
+   "image": "air_vietnam_map",
+   "kind": "map",
+   "level": "air_vietnam",
+   "phash": "98c762162669bafc"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    89.0,
+    74.0,
+    53.0
+   ],
+   "image": "arcade_africa_canyon_map",
+   "kind": "map",
+   "level": "arcade_africa_canyon",
+   "phash": "d7d08680d2fc9c6e"
+  },
+  {
+   "bounds": [
+    -12288.0,
+    -10240.0,
+    8192.0,
+    10240.0
+   ],
+   "color": [
+    61.0,
+    75.0,
+    76.0
+   ],
+   "image": "arcade_africa_seashore_map",
+   "kind": "map",
+   "level": "arcade_africa_seashore",
+   "phash": "858e5b3778c5e14c"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    107.0,
+    109.0,
+    79.0
+   ],
+   "image": "arcade_alps_map",
+   "kind": "map",
+   "level": "arcade_alps",
+   "phash": "a18cdaaf09bbc253"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    109.0,
+    110.0,
+    108.0
+   ],
+   "image": "arcade_asia_4roads_map",
+   "kind": "map",
+   "level": "arcade_asia_4roads",
+   "phash": "a876f964d864486f"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    96.0,
+    99.0,
+    86.0
+   ],
+   "image": "arcade_canyon_snow_map",
+   "kind": "map",
+   "level": "arcade_canyon_snow",
+   "phash": "fdbcd01b83a03a17"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    67.0,
+    80.0,
+    66.0
+   ],
+   "image": "arcade_ireland_map",
+   "kind": "map",
+   "level": "arcade_ireland",
+   "phash": "d0c7d388f13f302e"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    65.0,
+    66.0,
+    45.0
+   ],
+   "image": "arcade_mediterranean_map",
+   "kind": "map",
+   "level": "arcade_mediterranean",
+   "phash": "d4624f9f470e2b61"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    76.0,
+    73.0,
+    64.0
+   ],
+   "image": "arcade_norway_fjords_map",
+   "kind": "map",
+   "level": "arcade_norway_fjords",
+   "phash": "dbc158f901dbfd00"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    71.0,
+    75.0,
+    62.0
+   ],
+   "image": "arcade_norway_green_map",
+   "kind": "map",
+   "level": "arcade_norway_green",
+   "phash": "aa45d2a5de528575"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    74.0,
+    94.0,
+    83.0
+   ],
+   "image": "arcade_norway_plain_map",
+   "kind": "map",
+   "level": "arcade_norway_plain",
+   "phash": "aa45d62d8af11573"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    64.0,
+    80.0,
+    82.0
+   ],
+   "image": "arcade_phiphi_crater_map",
+   "kind": "map",
+   "level": "arcade_phiphi_crater",
+   "phash": "c0597aa63c1b267e"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    59.0,
+    73.0,
+    67.0
+   ],
+   "image": "arcade_phiphi_crater_rocks_map",
+   "kind": "map",
+   "level": "arcade_phiphi_crater_rocks",
+   "phash": "d1e1690f463d26f2"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    53.0,
+    59.0,
+    16.0
+   ],
+   "image": "arcade_rice_terraces_map",
+   "kind": "map",
+   "level": "arcade_rice_terraces",
+   "phash": "e92d30d5c64a5c3d"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    128.0,
+    137.0,
+    145.0
+   ],
+   "image": "arcade_snow_rocks_map",
+   "kind": "map",
+   "level": "arcade_snow_rocks",
+   "phash": "eb2ca4949b5956a3"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    45.0,
+    45.0,
+    36.0
+   ],
+   "image": "arcade_tabletop_mountain_map",
+   "kind": "map",
+   "level": "arcade_tabletop_mountain",
+   "phash": "96ca6d317aa4d349"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    59.0,
+    61.0,
+    45.0
+   ],
+   "image": "arcade_zhang_park_map",
+   "kind": "map",
+   "level": "arcade_zhang_park",
+   "phash": "a8a1a838a32f47df"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    98.0,
+    102.0,
+    76.0
+   ],
+   "image": "avg_abandoned_factory_map",
+   "kind": "map",
+   "level": "avg_abandoned_factory",
+   "phash": "8bb5c5269b96e941"
+  },
+  {
+   "bounds": [
+    1024.0,
+    1024.0,
+    3072.0,
+    3072.0
+   ],
+   "color": [
+    93.0,
+    100.0,
+    82.0
+   ],
+   "image": "avg_abandoned_factory_tankmap",
+   "kind": "tankmap",
+   "level": "avg_abandoned_factory",
+   "phash": "94c08b7174b3e55b"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    62.0,
+    69.0,
+    51.0
+   ],
+   "image": "avg_abandoned_town_map",
+   "kind": "map",
+   "level": "avg_abandoned_town",
+   "phash": "bf9c84a49f5a4266"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    81.0,
+    76.0,
+    53.0
+   ],
+   "image": "avg_abandoned_town_tankmap",
+   "kind": "tankmap",
+   "level": "avg_abandoned_town",
+   "phash": "d0da29229ddeda51"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    128.0,
+    107.0,
+    76.0
+   ],
+   "image": "avg_africa_desert_map",
+   "kind": "map",
+   "level": "avg_africa_desert",
+   "phash": "c5c04b3be47d816d"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    134.0,
+    109.0,
+    75.0
+   ],
+   "image": "avg_africa_desert_tankmap",
+   "kind": "tankmap",
+   "level": "avg_africa_desert",
+   "phash": "ff1d9dc462391807"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    67.0,
+    64.0,
+    45.0
+   ],
+   "image": "avg_alaska_town_map",
+   "kind": "map",
+   "level": "avg_alaska_town",
+   "phash": "e10b84e2766cfc1b"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    63.0,
+    60.0,
+    47.0
+   ],
+   "image": "avg_alaska_town_tankmap",
+   "kind": "tankmap",
+   "level": "avg_alaska_town",
+   "phash": "d4a535494abde368"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    166.0,
+    133.0,
+    102.0
+   ],
+   "image": "avg_american_valley_map",
+   "kind": "map",
+   "level": "avg_american_valley",
+   "phash": "dc9907e73c14cb31"
+  },
+  {
+   "bounds": [
+    1024.0,
+    1024.0,
+    3072.0,
+    3072.0
+   ],
+   "color": [
+    158.0,
+    131.0,
+    100.0
+   ],
+   "image": "avg_american_valley_tankmap",
+   "kind": "tankmap",
+   "level": "avg_american_valley",
+   "phash": "85c55efb3285991a"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    184.0,
+    171.0,
+    154.0
+   ],
+   "image": "avg_aral_sea_map",
+   "kind": "map",
+   "level": "avg_aral_sea",
+   "phash": "e698996c789b2c63"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    198.0,
+    183.0,
+    160.0
+   ],
+   "image": "avg_aral_sea_tankmap",
+   "kind": "tankmap",
+   "level": "avg_aral_sea",
+   "phash": "f18fce7171c64431"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    109.0,
+    125.0,
+    131.0
+   ],
+   "image": "avg_arctic_map",
+   "kind": "map",
+   "level": "avg_arctic",
+   "phash": "9995666699996666"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    166.0,
+    167.0,
+    167.0
+   ],
+   "image": "avg_arctic_tankmap",
+   "kind": "tankmap",
+   "level": "avg_arctic",
+   "phash": "da52433ee0073ef4"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    119.0,
+    114.0,
+    68.0
+   ],
+   "image": "avg_ardennes_map",
+   "kind": "map",
+   "level": "avg_ardennes",
+   "phash": "d8993960cd4f3393"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    205.0,
+    209.0,
+    210.0
+   ],
+   "image": "avg_ardennes_snow_map",
+   "kind": "map",
+   "level": "avg_ardennes_snow",
+   "phash": "dd953d68c14f2391"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    200.0,
+    207.0,
+    212.0
+   ],
+   "image": "avg_ardennes_snow_tankmap",
+   "kind": "tankmap",
+   "level": "avg_ardennes_snow",
+   "phash": "fd51b183581cdcf0"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    118.0,
+    114.0,
+    69.0
+   ],
+   "image": "avg_ardennes_tankmap",
+   "kind": "tankmap",
+   "level": "avg_ardennes",
+   "phash": "c554b1837e9fd860"
+  },
+  {
+   "bounds": [
+    1024.0,
+    0.0,
+    3072.0,
+    2048.0
+   ],
+   "color": [
+    97.0,
+    94.0,
+    81.0
+   ],
+   "image": "avg_berlin_tankmap",
+   "kind": "tankmap",
+   "level": "avg_berlin",
+   "phash": "f72bed9e501070a3"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    74.0,
+    74.0,
+    51.0
+   ],
+   "image": "avg_breslau_map",
+   "kind": "map",
+   "level": "avg_breslau",
+   "phash": "b293cd6432a5ccf2"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    72.0,
+    68.0,
+    57.0
+   ],
+   "image": "avg_breslau_tankmap",
+   "kind": "tankmap",
+   "level": "avg_breslau",
+   "phash": "9fcc7a3fc094849a"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    73.0,
+    74.0,
+    51.0
+   ],
+   "image": "avg_container_port_map",
+   "kind": "map",
+   "level": "avg_container_port",
+   "phash": "d36ab14be9834a6c"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    81.0,
+    79.0,
+    59.0
+   ],
+   "image": "avg_container_port_tankmap",
+   "kind": "tankmap",
+   "level": "avg_container_port",
+   "phash": "c660391e3ed2b3c9"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    100.0,
+    96.0,
+    59.0
+   ],
+   "image": "avg_eastern_europe_map",
+   "kind": "map",
+   "level": "avg_eastern_europe",
+   "phash": "964b4da67353b8c4"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    100.0,
+    97.0,
+    64.0
+   ],
+   "image": "avg_eastern_europe_tankmap",
+   "kind": "tankmap",
+   "level": "avg_eastern_europe",
+   "phash": "ac888b95eaf63558"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    120.0,
+    106.0,
+    77.0
+   ],
+   "image": "avg_egypt_sinai_map",
+   "kind": "map",
+   "level": "avg_egypt_sinai",
+   "phash": "be43790ceb84f01d"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    159.0,
+    138.0,
+    104.0
+   ],
+   "image": "avg_egypt_sinai_tankmap",
+   "kind": "tankmap",
+   "level": "avg_egypt_sinai",
+   "phash": "d16d8a4da5b69592"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    112.0,
+    95.0,
+    64.0
+   ],
+   "image": "avg_european_fortress_map",
+   "kind": "map",
+   "level": "avg_european_fortress",
+   "phash": "a285c8e6aed0965f"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -4096.0,
+    2048.0,
+    0.0
+   ],
+   "color": [
+    102.0,
+    89.0,
+    59.0
+   ],
+   "image": "avg_european_fortress_tankmap",
+   "kind": "tankmap",
+   "level": "avg_european_fortress",
+   "phash": "cd2656c0d2f5e932"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    77.0,
+    93.0,
+    108.0
+   ],
+   "image": "avg_falklands_map",
+   "kind": "map",
+   "level": "avg_falklands",
+   "phash": "a7e8da36c19b1e60"
+  },
+  {
+   "bounds": [
+    1119.8699951171875,
+    1894.0400390625,
+    2919.8701171875,
+    3694.0400390625
+   ],
+   "color": [
+    93.0,
+    87.0,
+    53.0
+   ],
+   "image": "avg_falklands_tankmap",
+   "kind": "tankmap",
+   "level": "avg_falklands",
+   "phash": "c66e62b51bf026b8"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    125.0,
+    134.0,
+    138.0
+   ],
+   "image": "avg_finland_map",
+   "kind": "map",
+   "level": "avg_finland",
+   "phash": "84101bfce2874ebf"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    96.0,
+    100.0,
+    109.0
+   ],
+   "image": "avg_finland_tankmap",
+   "kind": "tankmap",
+   "level": "avg_finland",
+   "phash": "87f1efbac3188942"
+  },
+  {
+   "bounds": [
+    -8192.0,
+    -8192.0,
+    8192.0,
+    8192.0
+   ],
+   "color": [
+    64.0,
+    67.0,
+    50.0
+   ],
+   "image": "avg_football_field_map",
+   "kind": "map",
+   "level": "avg_football_field",
+   "phash": "d3892c5a3d2d3467"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    152.0,
+    151.0,
+    112.0
+   ],
+   "image": "avg_fulda_map",
+   "kind": "map",
+   "level": "avg_fulda",
+   "phash": "9c68e8a9f1155769"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    133.0,
+    147.0,
+    111.0
+   ],
+   "image": "avg_fulda_tankmap",
+   "kind": "tankmap",
+   "level": "avg_fulda",
+   "phash": "c81b774dd8b23730"
+  },
+  {
+   "color": [
+    53.0,
+    54.0,
+    43.0
+   ],
+   "image": "avg_future_city_map",
+   "kind": "map",
+   "level": "avg_future_city",
+   "phash": "8b4d331b8d3272f8"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    36.0,
+    52.0,
+    39.0
+   ],
+   "image": "avg_greece_map",
+   "kind": "map",
+   "level": "avg_greece",
+   "phash": "95de692311ad1ef0"
+  },
+  {
+   "bounds": [
+    -1024.0,
+    -1024.0,
+    1024.0,
+    1024.0
+   ],
+   "color": [
+    76.0,
+    74.0,
+    39.0
+   ],
+   "image": "avg_greece_tankmap",
+   "kind": "tankmap",
+   "level": "avg_greece",
+   "phash": "911033f6accfc965"
+  },
+  {
+   "bounds": [
+    -12288.0,
+    -28672.0,
+    53248.0,
+    36864.0
+   ],
+   "color": [
+    52.0,
+    95.0,
+    99.0
+   ],
+   "image": "avg_guadalcanal_map",
+   "kind": "map",
+   "level": "avg_guadalcanal",
+   "phash": "9f91581d4c6c8e4f"
+  },
+  {
+   "bounds": [
+    0.0,
+    2048.0,
+    2048.0,
+    4096.0
+   ],
+   "color": [
+    103.0,
+    124.0,
+    112.0
+   ],
+   "image": "avg_guadalcanal_tankmap",
+   "kind": "tankmap",
+   "level": "avg_guadalcanal",
+   "phash": "c078766e3fd84a85"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    88.0,
+    89.0,
+    62.0
+   ],
+   "image": "avg_hurtgen_map",
+   "kind": "map",
+   "level": "avg_hurtgen",
+   "phash": "e436dac51ee3230e"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    102.0,
+    100.0,
+    88.0
+   ],
+   "image": "avg_hurtgen_tankmap",
+   "kind": "tankmap",
+   "level": "avg_hurtgen",
+   "phash": "f8000ffa1357e4ab"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    78.0,
+    86.0,
+    81.0
+   ],
+   "image": "avg_iberian_castle_map",
+   "kind": "map",
+   "level": "avg_iberian_castle",
+   "phash": "9696f97f16802939"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    100.0,
+    98.0,
+    78.0
+   ],
+   "image": "avg_iberian_castle_tankmap",
+   "kind": "tankmap",
+   "level": "avg_iberian_castle",
+   "phash": "96f2788e6378ac43"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    75.0,
+    86.0,
+    52.0
+   ],
+   "image": "avg_ireland_map",
+   "kind": "map",
+   "level": "avg_ireland",
+   "phash": "d7d3fddaf1502010"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    90.0,
+    94.0,
+    61.0
+   ],
+   "image": "avg_ireland_tankmap",
+   "kind": "tankmap",
+   "level": "avg_ireland",
+   "phash": "f532f33c67103c0e"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    139.0,
+    129.0,
+    115.0
+   ],
+   "image": "avg_israel_map",
+   "kind": "map",
+   "level": "avg_israel",
+   "phash": "c97a9b05666dc919"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    106.0,
+    126.0,
+    121.0
+   ],
+   "image": "avg_israel_tankmap",
+   "kind": "tankmap",
+   "level": "avg_israel",
+   "phash": "d3b0963d9461866f"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    134.0,
+    139.0,
+    115.0
+   ],
+   "image": "avg_japan_map",
+   "kind": "map",
+   "level": "avg_japan",
+   "phash": "923518da6fd194b6"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    161.0,
+    165.0,
+    138.0
+   ],
+   "image": "avg_japan_tankmap",
+   "kind": "tankmap",
+   "level": "avg_japan",
+   "phash": "f163c7be48c1346c"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    99.0,
+    93.0,
+    70.0
+   ],
+   "image": "avg_karantan_tankmap",
+   "kind": "tankmap",
+   "level": "avg_karantan",
+   "phash": "bbe4668a8f261cd8"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    69.0,
+    84.0,
+    72.0
+   ],
+   "image": "avg_karelia_forest_a_map",
+   "kind": "map",
+   "level": "avg_karelia_forest_a",
+   "phash": "d99906fc9127e09e"
+  },
+  {
+   "bounds": [
+    4096.0,
+    -2048.0,
+    6144.0,
+    0.0
+   ],
+   "color": [
+    108.0,
+    122.0,
+    76.0
+   ],
+   "image": "avg_karelia_forest_a_tankmap",
+   "kind": "tankmap",
+   "level": "avg_karelia_forest_a",
+   "phash": "dfab28804cbb81dd"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    101.0,
+    116.0,
+    62.0
+   ],
+   "image": "avg_karpaty_passage_map",
+   "kind": "map",
+   "level": "avg_karpaty_passage",
+   "phash": "ee6f5c3c4542e892"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    97.0,
+    103.0,
+    71.0
+   ],
+   "image": "avg_karpaty_passage_tankmap",
+   "kind": "tankmap",
+   "level": "avg_karpaty_passage",
+   "phash": "c0cc1f17777c3033"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    98.0,
+    95.0,
+    55.0
+   ],
+   "image": "avg_korea_lake_map",
+   "kind": "map",
+   "level": "avg_korea_lake",
+   "phash": "a6c190ae19878dfe"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    95.0,
+    97.0,
+    57.0
+   ],
+   "image": "avg_korea_lake_tankmap",
+   "kind": "tankmap",
+   "level": "avg_korea_lake",
+   "phash": "af01a8bf9ce91a85"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    107.0,
+    98.0,
+    71.0
+   ],
+   "image": "avg_krymsk_tankmap",
+   "kind": "tankmap",
+   "level": "avg_krymsk",
+   "phash": "ebdadaac20b22399"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    83.0,
+    65.0,
+    22.0
+   ],
+   "image": "avg_kursk_villages_tankmap",
+   "kind": "tankmap",
+   "level": "avg_kursk_villages",
+   "phash": "ce34623badc4748e"
+  },
+  {
+   "color": [
+    69.0,
+    66.0,
+    54.0
+   ],
+   "image": "avg_lazzaro_italy_map",
+   "kind": "map",
+   "level": "avg_lazzaro_italy",
+   "phash": "a49c5d47cb1b78e0"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    67.0,
+    60.0,
+    46.0
+   ],
+   "image": "avg_lazzaro_italy_new_city_tankmap",
+   "kind": "tankmap",
+   "level": "avg_lazzaro_italy_new_city",
+   "phash": "dc366399269836d3"
+  },
+  {
+   "color": [
+    81.0,
+    86.0,
+    63.0
+   ],
+   "image": "avg_maginot_map",
+   "kind": "map",
+   "level": "avg_maginot",
+   "phash": "a3e19a5367b09d4a"
+  },
+  {
+   "color": [
+    94.0,
+    82.0,
+    49.0
+   ],
+   "image": "avg_maginot_tankmap",
+   "kind": "tankmap",
+   "level": "avg_maginot",
+   "phash": "e49ba5d4680d83ed"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    96.0,
+    131.0,
+    82.0
+   ],
+   "image": "avg_mozdok_tankmap",
+   "kind": "tankmap",
+   "level": "avg_mozdok",
+   "phash": "aad323a2e745d4c6"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    80.0,
+    84.0,
+    50.0
+   ],
+   "image": "avg_netherlands_map",
+   "kind": "map",
+   "level": "avg_netherlands",
+   "phash": "ce3a4bd112e4ec8d"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    105.0,
+    103.0,
+    73.0
+   ],
+   "image": "avg_netherlands_tankmap",
+   "kind": "tankmap",
+   "level": "avg_netherlands",
+   "phash": "e16e8c0c30ef4b8f"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    78.0,
+    80.0,
+    68.0
+   ],
+   "image": "avg_normandy_map",
+   "kind": "map",
+   "level": "avg_normandy",
+   "phash": "a1671b8a53b6274d"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    87.0,
+    88.0,
+    60.0
+   ],
+   "image": "avg_normandy_tankmap",
+   "kind": "tankmap",
+   "level": "avg_normandy",
+   "phash": "845b572d7669b24a"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    129.0,
+    135.0,
+    117.0
+   ],
+   "image": "avg_northern_india_map",
+   "kind": "map",
+   "level": "avg_northern_india",
+   "phash": "a827d54c4a479ceb"
+  },
+  {
+   "bounds": [
+    -4096.0,
+    -4096.0,
+    0.0,
+    0.0
+   ],
+   "color": [
+    137.0,
+    141.0,
+    133.0
+   ],
+   "image": "avg_northern_india_tankmap",
+   "kind": "tankmap",
+   "level": "avg_northern_india",
+   "phash": "eda4caa54835cb8d"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    104.0,
+    85.0,
+    60.0
+   ],
+   "image": "avg_northern_valley_map",
+   "kind": "map",
+   "level": "avg_northern_valley",
+   "phash": "ebe649184f1567b0"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    136.0,
+    113.0,
+    95.0
+   ],
+   "image": "avg_northern_valley_tankmap",
+   "kind": "tankmap",
+   "level": "avg_northern_valley",
+   "phash": "b8b0b41f161e4fa9"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    57.0,
+    56.0,
+    51.0
+   ],
+   "image": "avg_nuclear_incident_tankmap",
+   "kind": "tankmap",
+   "level": "avg_nuclear_incident",
+   "phash": "d5e534414abce578"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    96.0,
+    105.0,
+    72.0
+   ],
+   "image": "avg_poland_map",
+   "kind": "map",
+   "level": "avg_poland",
+   "phash": "907a2ca61bcd6735"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    128.0,
+    130.0,
+    134.0
+   ],
+   "image": "avg_poland_snow_map",
+   "kind": "map",
+   "level": "avg_poland_snow",
+   "phash": "927a2c271b4d6f34"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    171.0,
+    171.0,
+    171.0
+   ],
+   "image": "avg_poland_snow_tankmap",
+   "kind": "tankmap",
+   "level": "avg_poland_snow",
+   "phash": "a380cc3767decc23"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    107.0,
+    117.0,
+    77.0
+   ],
+   "image": "avg_poland_tankmap",
+   "kind": "tankmap",
+   "level": "avg_poland",
+   "phash": "a744c8b57fde4920"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    44.0,
+    48.0,
+    40.0
+   ],
+   "image": "avg_port_novorossiysk_map",
+   "kind": "map",
+   "level": "avg_port_novorossiysk",
+   "phash": "a6df4b26d7b110c8"
+  },
+  {
+   "bounds": [
+    28.0,
+    119.0,
+    3228.0,
+    3319.0
+   ],
+   "color": [
+    74.0,
+    78.0,
+    63.0
+   ],
+   "image": "avg_port_novorossiysk_tankmap",
+   "kind": "tankmap",
+   "level": "avg_port_novorossiysk",
+   "phash": "ec8e8930d3cc9d99"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    147.0,
+    102.0,
+    84.0
+   ],
+   "image": "avg_red_desert_map",
+   "kind": "map",
+   "level": "avg_red_desert",
+   "phash": "e45631ad58ef0a59"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    147.0,
+    96.0,
+    71.0
+   ],
+   "image": "avg_red_desert_tankmap",
+   "kind": "tankmap",
+   "level": "avg_red_desert",
+   "phash": "eb87bd6344169e05"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -33792.0,
+    32768.0,
+    31744.0
+   ],
+   "color": [
+    102.0,
+    105.0,
+    77.0
+   ],
+   "image": "avg_rheinland_map",
+   "kind": "map",
+   "level": "avg_rheinland",
+   "phash": "bb23bb588609a2bb"
+  },
+  {
+   "bounds": [
+    3040.0,
+    1591.0,
+    4094.0,
+    2645.0
+   ],
+   "color": [
+    87.0,
+    88.0,
+    85.0
+   ],
+   "image": "avg_rheinland_tankmap",
+   "kind": "tankmap",
+   "level": "avg_rheinland",
+   "phash": "fd2fa60df0938e80"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    142.0,
+    137.0,
+    111.0
+   ],
+   "image": "avg_sector_montmedy_map",
+   "kind": "map",
+   "level": "avg_sector_montmedy",
+   "phash": "a9b28be0fb42cd4c"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    184.0,
+    183.0,
+    194.0
+   ],
+   "image": "avg_sector_montmedy_snow_map",
+   "kind": "map",
+   "level": "avg_sector_montmedy_snow",
+   "phash": "8fb283e0fb42cd4c"
+  },
+  {
+   "bounds": [
+    -4096.0,
+    0.0,
+    0.0,
+    4096.0
+   ],
+   "color": [
+    143.0,
+    144.0,
+    146.0
+   ],
+   "image": "avg_sector_montmedy_snow_tankmap",
+   "kind": "tankmap",
+   "level": "avg_sector_montmedy_snow",
+   "phash": "84f057927a9f1bc1"
+  },
+  {
+   "bounds": [
+    -4096.0,
+    0.0,
+    0.0,
+    4096.0
+   ],
+   "color": [
+    78.0,
+    104.0,
+    70.0
+   ],
+   "image": "avg_sector_montmedy_tankmap",
+   "kind": "tankmap",
+   "level": "avg_sector_montmedy",
+   "phash": "9692db92f2cb4bc0"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    143.0,
+    146.0,
+    151.0
+   ],
+   "image": "avg_snow_alps_map",
+   "kind": "map",
+   "level": "avg_snow_alps",
+   "phash": "992ba9093bf2c5ca"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    186.0,
+    185.0,
+    191.0
+   ],
+   "image": "avg_snow_alps_tankmap",
+   "kind": "tankmap",
+   "level": "avg_snow_alps",
+   "phash": "c4638b38e36e34c7"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    87.0,
+    88.0,
+    46.0
+   ],
+   "image": "avg_soviet_range_map",
+   "kind": "map",
+   "level": "avg_soviet_range",
+   "phash": "f58984c0766cbe93"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    84.0,
+    84.0,
+    46.0
+   ],
+   "image": "avg_soviet_range_tankmap",
+   "kind": "tankmap",
+   "level": "avg_soviet_range",
+   "phash": "fcc142de8c3e3499"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    79.0,
+    80.0,
+    58.0
+   ],
+   "image": "avg_soviet_suburban_map",
+   "kind": "map",
+   "level": "avg_soviet_suburban",
+   "phash": "bbc9e484b266ec89"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    114.0,
+    122.0,
+    126.0
+   ],
+   "image": "avg_soviet_suburban_snow_map",
+   "kind": "map",
+   "level": "avg_soviet_suburban_snow",
+   "phash": "f98984e03666fe8a"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    136.0,
+    141.0,
+    147.0
+   ],
+   "image": "avg_soviet_suburban_snow_tankmap",
+   "kind": "tankmap",
+   "level": "avg_soviet_suburban_snow",
+   "phash": "acda850f6a63ce64"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    62.0,
+    67.0,
+    39.0
+   ],
+   "image": "avg_soviet_suburban_tankmap",
+   "kind": "tankmap",
+   "level": "avg_soviet_suburban",
+   "phash": "dc992aa7d8f68886"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    178.0,
+    181.0,
+    181.0
+   ],
+   "image": "avg_stalingrad_factory_tankmap",
+   "kind": "tankmap",
+   "level": "avg_stalingrad_factory",
+   "phash": "c9152ed2a5ca96ad"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    45.0,
+    60.0,
+    50.0
+   ],
+   "image": "avg_sweden_map",
+   "kind": "map",
+   "level": "avg_sweden",
+   "phash": "81ef799a32666626"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    42.0,
+    44.0,
+    35.0
+   ],
+   "image": "avg_sweden_tankmap",
+   "kind": "tankmap",
+   "level": "avg_sweden",
+   "phash": "c1323f4d6db42437"
+  },
+  {
+   "bounds": [
+    -16380.0,
+    -16380.0,
+    16380.0,
+    16380.0
+   ],
+   "color": [
+    164.0,
+    141.0,
+    106.0
+   ],
+   "image": "avg_syria_map",
+   "kind": "map",
+   "level": "avg_syria",
+   "phash": "a65ae57c4cc2cf48"
+  },
+  {
+   "bounds": [
+    -180.0,
+    -1610.0,
+    1868.0,
+    438.0
+   ],
+   "color": [
+    167.0,
+    146.0,
+    111.0
+   ],
+   "image": "avg_syria_tankmap",
+   "kind": "tankmap",
+   "level": "avg_syria",
+   "phash": "c2d73e54b26a4b52"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    80.0,
+    77.0,
+    49.0
+   ],
+   "image": "avg_training_ground_tankmap",
+   "kind": "tankmap",
+   "level": "avg_training_ground",
+   "phash": "de50435e763005fd"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    101.0,
+    95.0,
+    89.0
+   ],
+   "image": "avg_tunisia_desert_map",
+   "kind": "map",
+   "level": "avg_tunisia_desert",
+   "phash": "ccbd921cb61816fc"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    137.0,
+    122.0,
+    93.0
+   ],
+   "image": "avg_tunisia_desert_tankmap",
+   "kind": "tankmap",
+   "level": "avg_tunisia_desert",
+   "phash": "d554f18542b0f5f4"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    41.0,
+    41.0,
+    33.0
+   ],
+   "image": "avg_vietnam_hills_map",
+   "kind": "map",
+   "level": "avg_vietnam_hills",
+   "phash": "d0d637701c8f331e"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    68.0,
+    62.0,
+    43.0
+   ],
+   "image": "avg_vietnam_hills_tankmap",
+   "kind": "tankmap",
+   "level": "avg_vietnam_hills",
+   "phash": "d72d2ae629da6681"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    67.0,
+    86.0,
+    86.0
+   ],
+   "image": "avg_vlaanderen_map",
+   "kind": "map",
+   "level": "avg_vlaanderen",
+   "phash": "bb11e65c4596be03"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    70.0,
+    75.0,
+    38.0
+   ],
+   "image": "avg_vlaanderen_tankmap",
+   "kind": "tankmap",
+   "level": "avg_vlaanderen",
+   "phash": "98d4e74fce486835"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    178.0,
+    190.0,
+    202.0
+   ],
+   "image": "avg_volokolamsk_map",
+   "kind": "map",
+   "level": "avg_volokolamsk",
+   "phash": "be910fc1baa1fa21"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    234.0,
+    239.0,
+    235.0
+   ],
+   "image": "avg_volokolamsk_tankmap",
+   "kind": "tankmap",
+   "level": "avg_volokolamsk",
+   "phash": "b03986ee1cb88ec7"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    112.0,
+    91.0,
+    67.0
+   ],
+   "image": "avg_western_europe_map",
+   "kind": "map",
+   "level": "avg_western_europe",
+   "phash": "d3d81c72c70f1347"
+  },
+  {
+   "bounds": [
+    -2048.0,
+    -2048.0,
+    2048.0,
+    2048.0
+   ],
+   "color": [
+    131.0,
+    107.0,
+    79.0
+   ],
+   "image": "avg_western_europe_tankmap",
+   "kind": "tankmap",
+   "level": "avg_western_europe",
+   "phash": "e09e1f2768cd1e54"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    114.0,
+    89.0,
+    54.0
+   ],
+   "image": "avn_africa_gulf_map",
+   "kind": "map",
+   "level": "avn_africa_gulf",
+   "phash": "8f86743099cfe686"
+  },
+  {
+   "bounds": [
+    -4122.0,
+    -216.0,
+    7878.0,
+    11784.0
+   ],
+   "color": [
+    132.0,
+    113.0,
+    99.0
+   ],
+   "image": "avn_africa_gulf_tankmap",
+   "kind": "tankmap",
+   "level": "avn_africa_gulf",
+   "phash": "cb34cb34cd38c936"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    120.0,
+    100.0,
+    77.0
+   ],
+   "image": "avn_aleutian_islands_map",
+   "kind": "map",
+   "level": "avn_aleutian_islands",
+   "phash": "b1b4b6dad9946449"
+  },
+  {
+   "bounds": [
+    -6144.0,
+    -16384.0,
+    12288.0,
+    2048.0
+   ],
+   "color": [
+    149.0,
+    122.0,
+    96.0
+   ],
+   "image": "avn_aleutian_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_aleutian_islands",
+   "phash": "dfcfc3a589818686"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    91.0,
+    97.0,
+    81.0
+   ],
+   "image": "avn_alps_fjord_map",
+   "kind": "map",
+   "level": "avn_alps_fjord",
+   "phash": "a8c4e2a7b3db4a92"
+  },
+  {
+   "bounds": [
+    -9000.0,
+    -4904.0,
+    9000.0,
+    13096.0
+   ],
+   "color": [
+    110.0,
+    111.0,
+    96.0
+   ],
+   "image": "avn_alps_fjord_tankmap",
+   "kind": "tankmap",
+   "level": "avn_alps_fjord",
+   "phash": "9bc543758ef48e24"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    97.0,
+    103.0,
+    67.0
+   ],
+   "image": "avn_arabian_north_coast_map",
+   "kind": "map",
+   "level": "avn_arabian_north_coast",
+   "phash": "c924d23b05e76d1b"
+  },
+  {
+   "bounds": [
+    -514.0,
+    -512.0,
+    8703.0,
+    8704.0
+   ],
+   "color": [
+    102.0,
+    99.0,
+    64.0
+   ],
+   "image": "avn_arabian_north_coast_tankmap",
+   "kind": "tankmap",
+   "level": "avn_arabian_north_coast",
+   "phash": "e4368487e4f0f1e6"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    147.0,
+    149.0,
+    143.0
+   ],
+   "image": "avn_bering_sea_map",
+   "kind": "map",
+   "level": "avn_bering_sea",
+   "phash": "b3369933c66c6463"
+  },
+  {
+   "bounds": [
+    -6500.0,
+    -6500.0,
+    6500.0,
+    6500.0
+   ],
+   "color": [
+    168.0,
+    167.0,
+    159.0
+   ],
+   "image": "avn_bering_sea_tankmap",
+   "kind": "tankmap",
+   "level": "avn_bering_sea",
+   "phash": "8c556aaad5aa55aa"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    105.0,
+    89.0,
+    66.0
+   ],
+   "image": "avn_blacksea_port_map",
+   "kind": "map",
+   "level": "avn_blacksea_port",
+   "phash": "e363519d8d0aceca"
+  },
+  {
+   "bounds": [
+    -6150.0,
+    150.0,
+    11850.0,
+    18150.0
+   ],
+   "color": [
+    104.0,
+    100.0,
+    78.0
+   ],
+   "image": "avn_blacksea_port_tankmap",
+   "kind": "tankmap",
+   "level": "avn_blacksea_port",
+   "phash": "df689708906a877e"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    107.0,
+    121.0,
+    75.0
+   ],
+   "image": "avn_coral_islands_map",
+   "kind": "map",
+   "level": "avn_coral_islands",
+   "phash": "99cd2632cf6498d9"
+  },
+  {
+   "bounds": [
+    -8192.0,
+    -8192.0,
+    8192.0,
+    8192.0
+   ],
+   "color": [
+    112.0,
+    127.0,
+    79.0
+   ],
+   "image": "avn_coral_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_coral_islands",
+   "phash": "91cb3f9b31956234"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    118.0,
+    136.0,
+    84.0
+   ],
+   "image": "avn_england_shore_map",
+   "kind": "map",
+   "level": "avn_england_shore",
+   "phash": "cd999c2688dada72"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    107.0,
+    116.0,
+    78.0
+   ],
+   "image": "avn_england_shore_tankmap",
+   "kind": "tankmap",
+   "level": "avn_england_shore",
+   "phash": "df7e8859d04ad286"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    123.0,
+    118.0,
+    92.0
+   ],
+   "image": "avn_fiji_map",
+   "kind": "map",
+   "level": "avn_fiji",
+   "phash": "de1021ef79929639"
+  },
+  {
+   "bounds": [
+    -6144.0,
+    -6144.0,
+    6144.0,
+    6144.0
+   ],
+   "color": [
+    102.0,
+    99.0,
+    75.0
+   ],
+   "image": "avn_fiji_tankmap",
+   "kind": "tankmap",
+   "level": "avn_fiji",
+   "phash": "88552275cad678f9"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    90.0,
+    74.0,
+    52.0
+   ],
+   "image": "avn_finland_islands_map",
+   "kind": "map",
+   "level": "avn_finland_islands",
+   "phash": "d8c8a6265ddf2722"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    94.0,
+    77.0,
+    52.0
+   ],
+   "image": "avn_finland_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_finland_islands",
+   "phash": "dcd9e961c4802b7b"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    167.0,
+    194.0,
+    184.0
+   ],
+   "image": "avn_franz_josef_land_map",
+   "kind": "map",
+   "level": "avn_franz_josef_land",
+   "phash": "f8960709ebb644e9"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -32768.0,
+    16384.0,
+    0.0
+   ],
+   "color": [
+    216.0,
+    232.0,
+    224.0
+   ],
+   "image": "avn_franz_josef_land_tankmap",
+   "kind": "tankmap",
+   "level": "avn_franz_josef_land",
+   "phash": "9999d1d1d187870f"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    92.0,
+    84.0,
+    52.0
+   ],
+   "image": "avn_fuego_islands_map",
+   "kind": "map",
+   "level": "avn_fuego_islands",
+   "phash": "dc273e23738cb186"
+  },
+  {
+   "bounds": [
+    -4096.0,
+    -12288.0,
+    20480.0,
+    12288.0
+   ],
+   "color": [
+    63.0,
+    65.0,
+    33.0
+   ],
+   "image": "avn_fuego_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_fuego_islands",
+   "phash": "e1e6932eb152dca1"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    199.0,
+    201.0,
+    202.0
+   ],
+   "image": "avn_ice_port_map",
+   "kind": "map",
+   "level": "avn_ice_port",
+   "phash": "93c7c166b964d2c3"
+  },
+  {
+   "bounds": [
+    -10240.0,
+    -10240.0,
+    6144.0,
+    6144.0
+   ],
+   "color": [
+    205.0,
+    207.0,
+    207.0
+   ],
+   "image": "avn_ice_port_tankmap",
+   "kind": "tankmap",
+   "level": "avn_ice_port",
+   "phash": "aaa865a5a3a9ad5a"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    61.0,
+    60.0,
+    19.0
+   ],
+   "image": "avn_ireland_bay_map",
+   "kind": "map",
+   "level": "avn_ireland_bay",
+   "phash": "d0e52a0ac5f73f88"
+  },
+  {
+   "bounds": [
+    -4000.0,
+    -4000.0,
+    8000.0,
+    8000.0
+   ],
+   "color": [
+    78.0,
+    76.0,
+    40.0
+   ],
+   "image": "avn_ireland_bay_tankmap",
+   "kind": "tankmap",
+   "level": "avn_ireland_bay",
+   "phash": "c3bbf193d9cc208c"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    64.0,
+    72.0,
+    43.0
+   ],
+   "image": "avn_japan_map",
+   "kind": "map",
+   "level": "avn_japan",
+   "phash": "d992363dfd821964"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    65.0,
+    72.0,
+    37.0
+   ],
+   "image": "avn_japan_tankmap",
+   "kind": "tankmap",
+   "level": "avn_japan",
+   "phash": "d5f5070a69da270b"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    95.0,
+    86.0,
+    67.0
+   ],
+   "image": "avn_mediterranean_port_map",
+   "kind": "map",
+   "level": "avn_mediterranean_port",
+   "phash": "dbcb262dc85e5611"
+  },
+  {
+   "bounds": [
+    -8192.0,
+    -16384.0,
+    16384.0,
+    8192.0
+   ],
+   "color": [
+    95.0,
+    87.0,
+    67.0
+   ],
+   "image": "avn_mediterranean_port_tankmap",
+   "kind": "tankmap",
+   "level": "avn_mediterranean_port",
+   "phash": "cfcfd8121f97a280"
+  },
+  {
+   "color": [
+    53.0,
+    59.0,
+    21.0
+   ],
+   "image": "avn_new_zealand_map",
+   "kind": "map",
+   "level": "avn_new_zealand",
+   "phash": "a3a1d55e2e2555d2"
+  },
+  {
+   "color": [
+    59.0,
+    67.0,
+    24.0
+   ],
+   "image": "avn_new_zealand_tankmap",
+   "kind": "tankmap",
+   "level": "avn_new_zealand",
+   "phash": "babab2d09094a53f"
+  },
+  {
+   "bounds": [
+    -12288.0,
+    -28672.0,
+    53248.0,
+    36864.0
+   ],
+   "color": [
+    110.0,
+    109.0,
+    79.0
+   ],
+   "image": "avn_north_sea_map",
+   "kind": "map",
+   "level": "avn_north_sea",
+   "phash": "901f89e968ac6776"
+  },
+  {
+   "bounds": [
+    -2000.0,
+    -6000.0,
+    10000.0,
+    6000.0
+   ],
+   "color": [
+    113.0,
+    112.0,
+    93.0
+   ],
+   "image": "avn_north_sea_tankmap",
+   "kind": "tankmap",
+   "level": "avn_north_sea",
+   "phash": "f14e330546b1797a"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    88.0,
+    95.0,
+    45.0
+   ],
+   "image": "avn_northwestern_islands_map",
+   "kind": "map",
+   "level": "avn_northwestern_islands",
+   "phash": "8dfce3cc03193873"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    87.0,
+    94.0,
+    46.0
+   ],
+   "image": "avn_northwestern_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_northwestern_islands",
+   "phash": "99692dbe2790c963"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    106.0,
+    111.0,
+    80.0
+   ],
+   "image": "avn_norway_islands_map",
+   "kind": "map",
+   "level": "avn_norway_islands",
+   "phash": "83c4c839939be6d6"
+  },
+  {
+   "bounds": [
+    -10240.0,
+    -6144.0,
+    6144.0,
+    10240.0
+   ],
+   "color": [
+    119.0,
+    126.0,
+    96.0
+   ],
+   "image": "avn_norway_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_norway_islands",
+   "phash": "a5b4e94ac25cf4aa"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    91.0,
+    93.0,
+    52.0
+   ],
+   "image": "avn_peleliu_map",
+   "kind": "map",
+   "level": "avn_peleliu",
+   "phash": "9495925a4ba56d6b"
+  },
+  {
+   "bounds": [
+    -8192.0,
+    -8192.0,
+    8192.0,
+    8192.0
+   ],
+   "color": [
+    116.0,
+    115.0,
+    77.0
+   ],
+   "image": "avn_peleliu_tankmap",
+   "kind": "tankmap",
+   "level": "avn_peleliu",
+   "phash": "9e86653133656c9e"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    98.0,
+    92.0,
+    56.0
+   ],
+   "image": "avn_phang_nga_bay_islands_map",
+   "kind": "map",
+   "level": "avn_phang_nga_bay_islands",
+   "phash": "838452aa6db37ce3"
+  },
+  {
+   "bounds": [
+    -2245.0,
+    -6895.0,
+    9755.0,
+    5105.0
+   ],
+   "color": [
+    107.0,
+    117.0,
+    78.0
+   ],
+   "image": "avn_phang_nga_bay_islands_tankmap",
+   "kind": "tankmap",
+   "level": "avn_phang_nga_bay_islands",
+   "phash": "cbd8d892f71cd482"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    75.0,
+    83.0,
+    29.0
+   ],
+   "image": "avn_san_francisco_map",
+   "kind": "map",
+   "level": "avn_san_francisco",
+   "phash": "98ecf45a294ed4d2"
+  },
+  {
+   "bounds": [
+    -8192.0,
+    -8192.0,
+    8192.0,
+    8192.0
+   ],
+   "color": [
+    91.0,
+    96.0,
+    48.0
+   ],
+   "image": "avn_san_francisco_tankmap",
+   "kind": "tankmap",
+   "level": "avn_san_francisco",
+   "phash": "99cce9ad6d8f8620"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    108.0,
+    81.0,
+    51.0
+   ],
+   "image": "avn_south_africa_map",
+   "kind": "map",
+   "level": "avn_south_africa",
+   "phash": "d5d5b63509ca7238"
+  },
+  {
+   "bounds": [
+    -5615.0,
+    -13335.0,
+    10770.0,
+    3050.0
+   ],
+   "color": [
+    128.0,
+    106.0,
+    76.0
+   ],
+   "image": "avn_south_africa_tankmap",
+   "kind": "tankmap",
+   "level": "avn_south_africa",
+   "phash": "ceceeae7a5904261"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    81.0,
+    77.0,
+    36.0
+   ],
+   "image": "avn_sunken_city_map",
+   "kind": "map",
+   "level": "avn_sunken_city",
+   "phash": "cec0216fc6907f66"
+  },
+  {
+   "bounds": [
+    -436.0,
+    211.0,
+    5196.0,
+    5843.0
+   ],
+   "color": [
+    115.0,
+    111.0,
+    67.0
+   ],
+   "image": "avn_sunken_city_tankmap",
+   "kind": "tankmap",
+   "level": "avn_sunken_city",
+   "phash": "fcad81d27d9a224c"
+  },
+  {
+   "bounds": [
+    -16384.0,
+    -16384.0,
+    16384.0,
+    16384.0
+   ],
+   "color": [
+    85.0,
+    90.0,
+    63.0
+   ],
+   "image": "avn_volcanic_island_map",
+   "kind": "map",
+   "level": "avn_volcanic_island",
+   "phash": "cf9861673cb0d398"
+  },
+  {
+   "bounds": [
+    -8192.0,
+    -8192.0,
+    8192.0,
+    8192.0
+   ],
+   "color": [
+    100.0,
+    106.0,
+    76.0
+   ],
+   "image": "avn_volcanic_island_tankmap",
+   "kind": "tankmap",
+   "level": "avn_volcanic_island",
+   "phash": "998df197c94b6a60"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    114.0,
+    110.0,
+    78.0
+   ],
+   "image": "berlin_map",
+   "kind": "map",
+   "level": "berlin",
+   "phash": "98a4b0bd886ef4f1"
+  },
+  {
+   "bounds": [
+    -18656.0,
+    -33600.0,
+    46880.0,
+    31936.0
+   ],
+   "color": [
+    63.0,
+    87.0,
+    97.0
+   ],
+   "image": "britain_map",
+   "kind": "map",
+   "level": "britain",
+   "phash": "ced632358ad13879"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    129.0,
+    121.0,
+    90.0
+   ],
+   "image": "bulge_map",
+   "kind": "map",
+   "level": "bulge",
+   "phash": "c0b02157376d9f95"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    27.0,
+    80.0,
+    118.0
+   ],
+   "image": "caribbean_islands_map",
+   "kind": "map",
+   "level": "caribbean_islands",
+   "phash": "cd1934e6cd19698e"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    65.0,
+    86.0,
+    91.0
+   ],
+   "image": "dover_strait_map",
+   "kind": "map",
+   "level": "dover_strait",
+   "phash": "b36c9c08e1c2ed3e"
+  },
+  {
+   "bounds": [
+    0.0,
+    0.0,
+    4096.0,
+    4096.0
+   ],
+   "color": [
+    81.0,
+    77.0,
+    54.0
+   ],
+   "image": "firing_range_tankmap",
+   "kind": "tankmap",
+   "level": "firing_range",
+   "phash": "f1a5b4fbb080b1e2"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    85.0,
+    120.0,
+    128.0
+   ],
+   "image": "guadalcanal_map",
+   "kind": "map",
+   "level": "guadalcanal",
+   "phash": "c03f8f78184da6f1"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    37.0,
+    71.0,
+    88.0
+   ],
+   "image": "guam_map",
+   "kind": "map",
+   "level": "guam",
+   "phash": "c3993a676cc93236"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    35.0,
+    73.0,
+    102.0
+   ],
+   "image": "honolulu_map",
+   "kind": "map",
+   "level": "honolulu",
+   "phash": "ce4f303293e9703e"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    81.0,
+    69.0,
+    38.0
+   ],
+   "image": "hurtgen_map",
+   "kind": "map",
+   "level": "hurtgen",
+   "phash": "c4729ae71ef0091f"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    16.0,
+    57.0,
+    95.0
+   ],
+   "image": "iwo_jima_map",
+   "kind": "map",
+   "level": "iwo_jima",
+   "phash": "a4b3a7b78cb91232"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    112.0,
+    111.0,
+    74.0
+   ],
+   "image": "khalkhin_gol_map",
+   "kind": "map",
+   "level": "khalkhin_gol",
+   "phash": "eb1e9ea39940b60d"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    80.0,
+    85.0,
+    59.0
+   ],
+   "image": "korea_map",
+   "kind": "map",
+   "level": "korea",
+   "phash": "da70a056af4817bb"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    118.0,
+    122.0,
+    125.0
+   ],
+   "image": "korsun_map",
+   "kind": "map",
+   "level": "korsun",
+   "phash": "ef73e8a0a635d112"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    83.0,
+    105.0,
+    98.0
+   ],
+   "image": "krymsk_map",
+   "kind": "map",
+   "level": "krymsk",
+   "phash": "88cc6d3fd7e1340c"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    124.0,
+    112.0,
+    84.0
+   ],
+   "image": "kursk_map",
+   "kind": "map",
+   "level": "kursk",
+   "phash": "9a253a3781f1ec6c"
+  },
+  {
+   "color": [
+    202.0,
+    69.0,
+    60.0
+   ],
+   "image": "logowt_stripe_flat_map",
+   "kind": "map",
+   "level": "logowt_stripe_flat",
+   "phash": "979768682595967a"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    37.0,
+    79.0,
+    102.0
+   ],
+   "image": "malta_map",
+   "kind": "map",
+   "level": "malta",
+   "phash": "99c766989866c7c3"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    17.0,
+    67.0,
+    98.0
+   ],
+   "image": "midway_map",
+   "kind": "map",
+   "level": "midway",
+   "phash": "8dde6211d9ce6239"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    99.0,
+    103.0,
+    116.0
+   ],
+   "image": "moscow_map",
+   "kind": "map",
+   "level": "moscow",
+   "phash": "c351c2f9c9739343"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    79.0,
+    103.0,
+    71.0
+   ],
+   "image": "mozdok_map",
+   "kind": "map",
+   "level": "mozdok",
+   "phash": "d065ba4cf01b4f36"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    190.0,
+    196.0,
+    205.0
+   ],
+   "image": "mozdok_winter_map",
+   "kind": "map",
+   "level": "mozdok_winter",
+   "phash": "b5cc4221de6fe11a"
+  },
+  {
+   "bounds": [
+    -98304.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    40.0,
+    48.0,
+    36.0
+   ],
+   "image": "norway_map",
+   "kind": "map",
+   "level": "norway",
+   "phash": "8fd46e6ca199a1c3"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    29.0,
+    80.0,
+    107.0
+   ],
+   "image": "peleliu_map",
+   "kind": "map",
+   "level": "peleliu",
+   "phash": "989a252ce961def4"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    86.0,
+    107.0,
+    92.0
+   ],
+   "image": "port_moresby_map",
+   "kind": "map",
+   "level": "port_moresby",
+   "phash": "a1937fa4c633c91a"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    92.0,
+    95.0,
+    62.0
+   ],
+   "image": "ruhr_map",
+   "kind": "map",
+   "level": "ruhr",
+   "phash": "9c4ef389612dc8d9"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    16.0,
+    63.0,
+    87.0
+   ],
+   "image": "saipan_map",
+   "kind": "map",
+   "level": "saipan",
+   "phash": "889837aeec615a76"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    123.0,
+    127.0,
+    108.0
+   ],
+   "image": "sicily_map",
+   "kind": "map",
+   "level": "sicily",
+   "phash": "d75a9c95b45e9124"
+  },
+  {
+   "bounds": [
+    -65536.0,
+    -65536.0,
+    65536.0,
+    65536.0
+   ],
+   "color": [
+    68.0,
+    64.0,
+    55.0
+   ],
+   "image": "spain_map",
+   "kind": "map",
+   "level": "spain",
+   "phash": "e7b4e04276a629da"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    119.0,
+    115.0,
+    82.0
+   ],
+   "image": "stalingrad_map",
+   "kind": "map",
+   "level": "stalingrad",
+   "phash": "e1cf9b33ce03c3c0"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    185.0,
+    188.0,
+    183.0
+   ],
+   "image": "stalingrad_w_map",
+   "kind": "map",
+   "level": "stalingrad_w",
+   "phash": "e1cf4a1a5e06cbd2"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    22.0,
+    59.0,
+    88.0
+   ],
+   "image": "wake_island_map",
+   "kind": "map",
+   "level": "wake_island",
+   "phash": "cd8c32f28ccc3373"
+  },
+  {
+   "bounds": [
+    -128000.0,
+    -128000.0,
+    128000.0,
+    128000.0
+   ],
+   "color": [
+    24.0,
+    65.0,
+    98.0
+   ],
+   "image": "water_map",
+   "kind": "map",
+   "level": "water",
+   "phash": "9e95e874a34274e6"
+  },
+  {
+   "bounds": [
+    -32768.0,
+    -32768.0,
+    32768.0,
+    32768.0
+   ],
+   "color": [
+    71.0,
+    84.0,
+    50.0
+   ],
+   "image": "zhengzhou_map",
+   "kind": "map",
+   "level": "zhengzhou",
+   "phash": "fe19bff06823f800"
+  }
+ ],
+ "version": 1
+}

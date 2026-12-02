@@ -14,11 +14,12 @@ namespace TraySupport {
         std::atomic<bool> g_quitRequested{false};
         bool g_initialized = false;
 
-        constexpr auto kTrayIcon = "assets/icon.ico";
-        constexpr auto kShowText = "Show";
-        constexpr auto kHideText = "Hide";
+        constexpr auto TRAY_ICON_PATH = "assets/icon.ico";
+        constexpr auto SHOW_LABEL = "Show";
+        constexpr auto HIDE_LABEL = "Hide";
+        constexpr int SHOW_HIDE_ITEM = 0; // index of the Show/Hide entry in g_menu
 
-        void show_window() {
+        void BringWindowToFront() {
             if (!g_window) {
                 return;
             }
@@ -26,30 +27,29 @@ namespace TraySupport {
             SDL_RaiseWindow(g_window);
         }
 
-        void hide_window() {
+        void HideToTray() {
             if (!g_window) {
                 return;
             }
             SDL_HideWindow(g_window);
         }
 
-        void window_cb(struct tray *tray) {
+        void OnTrayIconClicked(struct tray *tray) {
             (void) tray;
-             // Tray icon click: bring the app window to front.
-             show_window();
+            BringWindowToFront();
         }
 
-        void tray_toggle_cb(struct tray_menu_item *item) {
+        void OnShowHideClicked(struct tray_menu_item *item) {
             if (!g_window || !item) {
                 return;
             }
 
             if (SDL_GetWindowFlags(g_window) & SDL_WINDOW_HIDDEN) {
-                show_window();
-                item->text = kHideText;
+                BringWindowToFront();
+                item->text = HIDE_LABEL;
             } else {
-                hide_window();
-                item->text = kShowText;
+                HideToTray();
+                item->text = SHOW_LABEL;
             }
 
             struct tray *tray = tray_get_instance();
@@ -58,7 +58,7 @@ namespace TraySupport {
             }
         }
 
-        void tray_quit_cb(struct tray_menu_item *item) {
+        void OnQuitClicked(struct tray_menu_item *item) {
             (void) item;
             g_quitRequested.store(true);
         }
@@ -66,24 +66,24 @@ namespace TraySupport {
         struct tray_menu_item g_menu[4]{};
         struct tray g_tray{};
 
-        void prepare_tray_structs() {
-            g_menu[0].text = kHideText;
-            g_menu[0].cb = tray_toggle_cb;
-            g_menu[1].text = "-";
+        void BuildTrayMenu() {
+            g_menu[SHOW_HIDE_ITEM].text = HIDE_LABEL;
+            g_menu[SHOW_HIDE_ITEM].cb = OnShowHideClicked;
+            g_menu[1].text = "-"; // separator
             g_menu[2].text = "Quit";
-            g_menu[2].cb = tray_quit_cb;
-            g_menu[3].text = nullptr;
+            g_menu[2].cb = OnQuitClicked;
+            g_menu[3].text = nullptr; // end of menu
 
-            g_tray.icon_filepath = kTrayIcon;
+            g_tray.icon_filepath = TRAY_ICON_PATH;
             g_tray.tooltip = "WT Plotter";
-            g_tray.cb = window_cb;
+            g_tray.cb = OnTrayIconClicked;
             g_tray.menu = g_menu;
         }
     }
 
     bool Init(SDL_Window *window) {
         g_window = window;
-        prepare_tray_structs();
+        BuildTrayMenu();
 
         if (tray_init(&g_tray) < 0) {
             // Fallback without custom icon path if assets/icon.ico is missing.
@@ -110,8 +110,8 @@ namespace TraySupport {
     }
 
     void HandleWindowClose() {
-        hide_window();
-        g_menu[0].text = kShowText;
+        HideToTray();
+        g_menu[SHOW_HIDE_ITEM].text = SHOW_LABEL;
 
         struct tray *tray = tray_get_instance();
         if (tray != nullptr) {
@@ -136,21 +136,29 @@ namespace TraySupport {
 
 #else
 
-namespace tray_support {
-    bool init(SDL_Window *window) {
-        (void) window;
+// No tray outside Windows: closing the window quits
+namespace TraySupport {
+    namespace {
+        SDL_Window *g_window = nullptr;
+        bool g_quitRequested = false;
+    }
+
+    bool Init(SDL_Window *window) {
+        g_window = window;
         return false;
     }
 
-    void poll() {}
+    void Poll() {}
 
-    void handle_window_close() {}
+    void HandleWindowClose() { g_quitRequested = true; }
 
-    bool consume_quit_request() {
-        return false;
+    bool ConsumeQuitRequest() {
+        const bool requested = g_quitRequested;
+        g_quitRequested = false;
+        return requested;
     }
 
-    void shutdown() {}
+    void Shutdown() { g_window = nullptr; }
 }
 
 #endif

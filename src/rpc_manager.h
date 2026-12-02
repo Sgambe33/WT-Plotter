@@ -3,11 +3,12 @@
 
 #include <string>
 
-#include "app_state.h"
 #include "telemetry_thread.h"
 
-void LoadRpcImage(const std::string& imageKey);
+// Loads the map image for a presence image key into g_AppState.presenceImageTexture.
+void LoadPresenceImage(const std::string &imageKey);
 
-void UpdateRPC(const TelemetryUpdate *telemetry_update);
+// Does nothing when Rich Presence is disabled or not built in.
+void UpdateRichPresence(const TelemetryUpdate &telemetry);
 
 #endif // RPC_MANAGER_H

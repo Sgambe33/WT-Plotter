@@ -1,72 +1,68 @@
 #pragma once
 
+// Polls War Thunder's local web server (localhost:8111) on a background thread.
+// API reference: https://github.com/lucasvmx/WarThunder-localhost-documentation
+
 #include <atomic>
-#include <functional>
 #include <chrono>
 #include <condition_variable>
+#include <cstdint>
 #include <deque>
-#include <map>
+#include <functional>
+#include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <thread>
-#include <tuple>
 #include <vector>
 
+#include "map_index.h"
+
 struct TelemetryUpdate {
-    enum class PlayerState { Unknown = 0, InHangar = 1, InMatch = 2 };
+    enum class PlayerState { Unknown = 0, InHangar = 1, InMatch = 2 }; // Unknown = game not running
 
-    std::string unit_name;
-    int total_crew;
-    int current_crew;
-    int unit_speed;
-    std::vector<std::tuple<float, float, std::string, std::string>> positions;
-    std::string map_name;
-    PlayerState player_state;
+    PlayerState playerState = PlayerState::Unknown;
 
-    void Reset() {
-        unit_name.clear();
-        total_crew = 0;
-        current_crew = 0;
-        unit_speed = 0;
-        positions.clear();
-        map_name.clear();
-        player_state = PlayerState::Unknown;
-    }
+    std::string unitName;           // vehicle type, e.g. "tankModels/germ_pzkpfw_vi_ausf_b_tiger_iip"
+    int totalCrew = 0;
+    int currentCrew = 0;
+    int speedKmh = 0; // true airspeed for aircraft, else ground speed
+    int altitudeM = 0;
+    std::string missionObjective;
+
+    std::string mapName; // empty until recognised
 };
 
-
 class TelemetryManager {
-    using UpdateCallback = std::function<void(const TelemetryUpdate&)>;
 public:
+    // Called on the polling thread
+    using UpdateCallback = std::function<void(const TelemetryUpdate &)>;
+
     TelemetryManager() = default;
     ~TelemetryManager() { Stop(); }
+    TelemetryManager(const TelemetryManager &) = delete;
+    TelemetryManager &operator=(const TelemetryManager &) = delete;
 
-    TelemetryManager(const TelemetryManager&) = delete;
-    TelemetryManager& operator=(const TelemetryManager&) = delete;
-
-    void Start(std::chrono::milliseconds poll_interval, UpdateCallback cb = nullptr);
+    void Start(std::chrono::milliseconds pollInterval, UpdateCallback onUpdate = nullptr);
     void Stop();
-    bool TryPopUpdate(TelemetryUpdate& out);
+    bool TryPopUpdate(TelemetryUpdate &out);
 
 private:
     void WorkerLoop();
+    // Keeps only the latest few
+    void Publish(const TelemetryUpdate &update);
 
-    // Internal parsers
-    static void ParseIndicators(const std::string& buf, TelemetryUpdate& update, bool& valid);
-    void ParseMapInfo(const std::string& buf, TelemetryUpdate& update, bool& valid);
-    static void ParseMapObj(const std::string& buf, TelemetryUpdate& update);
-    static size_t WriteCallback(void* contents, size_t size, size_t nmemb, void* userp);
+    std::thread m_worker;
+    std::atomic<bool> m_running{false};
+    std::mutex m_mutex;
+    std::condition_variable m_wakeUp;
+    std::chrono::milliseconds m_interval{2000};
 
-    // Thread management
-    std::thread m_Worker;
-    std::atomic<bool> m_Running{false};
-    std::mutex m_Mutex;
-    std::condition_variable m_Cv;
-    std::chrono::milliseconds m_Interval{2000};
+    std::deque<TelemetryUpdate> m_queue;
+    UpdateCallback m_onUpdate;
 
-    // Data flow
-    std::deque<TelemetryUpdate> m_Queue;
-    UpdateCallback m_Callback{nullptr};
-
-    std::string m_Current_map;
+    TelemetryUpdate::PlayerState m_lastPlayerState = TelemetryUpdate::PlayerState::Unknown;
+    std::string m_currentMap;
+    std::shared_ptr<const std::vector<uint8_t>> m_mapImage;
+    int m_mapImageAttempts = 0;
 };

@@ -12,7 +12,6 @@ namespace app_log {
     namespace {
         std::mutex g_logMutex;
         std::ofstream g_logFile;
-        std::string g_logFilePath;
         bool g_initialized = false;
 
         std::string make_timestamp() {
@@ -44,25 +43,18 @@ namespace app_log {
         }
     }
 
-    bool init(const std::string &logFilePath) {
+    bool init(const std::filesystem::path &path) {
         std::lock_guard<std::mutex> lock(g_logMutex);
-
         if (g_logFile.is_open()) {
             g_logFile.close();
         }
-
-        std::filesystem::path path = logFilePath.empty()
-            ? std::filesystem::path("logs") / "wt_plotter.log"
-            : std::filesystem::path(logFilePath);
 
         if (path.has_parent_path()) {
             std::error_code ec;
             std::filesystem::create_directories(path.parent_path(), ec);
         }
-
         g_logFile.open(path, std::ios::out | std::ios::trunc);
         g_initialized = g_logFile.is_open();
-        g_logFilePath = path.string();
 
         if (g_initialized) {
             g_logFile << '[' << make_timestamp() << "] [INFO] Logger initialized" << '\n';
@@ -92,11 +84,6 @@ namespace app_log {
 
     void error(const std::string &message) {
         write_line("ERROR", message);
-    }
-
-    std::string log_file_path() {
-        std::lock_guard<std::mutex> lock(g_logMutex);
-        return g_logFilePath;
     }
 }
 

@@ -1,344 +1,290 @@
 #include "telemetry_thread.h"
-#include "md5.h"
+
 #include <algorithm>
-#include <thread>
-#include <atomic>
-#include <mutex>
-#include <condition_variable>
-#include <deque>
-#include <iostream>
-#include "logger.h"
-#include "image_utils.h"
-#include "constants.h"
+#include <cmath>
+#include <cstdlib>
+#include <optional>
+#include <type_traits>
+#include <vector>
+
 #include <curl/curl.h>
 #include <nlohmann/json.hpp>
-#define STB_IMAGE_IMPLEMENTATION
+
+#include "image_utils.h"
+#include "logger.h"
+
+#define STB_IMAGE_IMPLEMENTATION // the one translation unit that compiles stb_image
+#define STBI_WINDOWS_UTF8 // file names are UTF-8
 #include "stb_image.h"
 
-#include "SDL3/SDL_events.h"
 using json = nlohmann::json;
 
 namespace {
-void CollectPointsFromNode(const json &node, std::vector<std::tuple<float, float, std::string, std::string>> &out) {
-    if (node.is_object()) {
-        const auto x_it = node.find("x");
-        const auto y_it = node.find("y");
-        if (x_it != node.end() && y_it != node.end() && x_it->is_number() && y_it->is_number()) {
-            std::string color = "point";
-            std::string unit_icon = "MediumTank";
-            const auto color_it = node.find("color");
-            const auto icon_it = node.find("icon");
+    constexpr const char *INDICATORS_URL = "http://127.0.0.1:8111/indicators";
+    constexpr const char *STATE_URL = "http://127.0.0.1:8111/state";
+    constexpr const char *MAP_INFO_URL = "http://127.0.0.1:8111/map_info.json";
+    constexpr const char *MISSION_URL = "http://127.0.0.1:8111/mission.json";
+    constexpr const char *MAP_IMAGE_URL = "http://127.0.0.1:8111/map.img";
 
-            if (color_it != node.end() && color_it->is_string()) {
-                color = color_it->get<std::string>();
-            }
+    constexpr size_t MAX_QUEUED_UPDATES = 16;
+    constexpr int MAX_MAP_IMAGE_ATTEMPTS = 5;
+    constexpr int LOG_EVERY_N_FAILURES = 10;
 
-            if (icon_it != node.end() && icon_it->is_string()) {
-                unit_icon = icon_it->get<std::string>();
-            }
-            out.emplace_back(x_it->get<float>(), y_it->get<float>(), color, unit_icon);
+    size_t AppendToString(void *data, size_t size, size_t count, void *out) {
+        static_cast<std::string *>(out)->append(static_cast<char *>(data), size * count);
+        return size * count;
+    }
+
+    size_t AppendToBytes(void *data, size_t size, size_t count, void *out) {
+        auto *bytes = static_cast<uint8_t *>(data);
+        static_cast<std::vector<uint8_t> *>(out)->insert(static_cast<std::vector<uint8_t> *>(out)->end(), bytes,
+                                                         bytes + size * count);
+        return size * count;
+    }
+
+    // true on a 2xx response with content
+    template<typename Body>
+    bool Fetch(CURL *curl, const char *url, Body &body) {
+        body.clear();
+        constexpr bool isText = std::is_same_v<Body, std::string>;
+        const auto writer = isText ? &AppendToString : &AppendToBytes;
+        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writer);
+        curl_easy_setopt(curl, CURLOPT_URL, url);
+        curl_easy_setopt(curl, CURLOPT_WRITEDATA, &body);
+        if (curl_easy_perform(curl) != CURLE_OK) {
+            return false;
         }
+        long status = 0;
+        curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &status);
+        return status >= 200 && status < 300 && !body.empty();
+    }
 
-        for (const auto &item: node.items()) {
-            CollectPointsFromNode(item.value(), out);
+    json ParseJson(const std::string &body, const char *endpoint) {
+        if (body.empty()) {
+            return nullptr;
         }
+        try {
+            return json::parse(body);
+        } catch (const std::exception &e) {
+            app_log::error(std::string("telemetry: ") + endpoint + " JSON parse error: " + e.what());
+            return nullptr;
+        }
+    }
+
+    void ReadIndicators(const json &j, TelemetryUpdate &update) {
+        if (!j.is_object()) {
+            return;
+        }
+        update.unitName = j.value("type", "");
+        update.currentCrew = j.value("crew_current", 0);
+        update.totalCrew = j.value("crew_total", 0);
+        if (update.speedKmh == 0) {
+            update.speedKmh = static_cast<int>(std::abs(j.value("speed", 0.0f)));
+        }
+    }
+
+    void ReadFlightState(const json &j, TelemetryUpdate &update) {
+        if (!j.is_object()) {
+            return;
+        }
+        update.altitudeM = j.value("H, m", 0);
+        const int trueAirspeed = j.value("TAS, km/h", 0), indicatedAirspeed = j.value("IAS, km/h", 0);
+        if (trueAirspeed > 0) {
+            update.speedKmh = trueAirspeed;
+        } else if (indicatedAirspeed > 0) {
+            update.speedKmh = indicatedAirspeed;
+        }
+    }
+
+    // map_info sends numbers as strings
+    std::optional<float> NumberOf(const json &v) {
+        if (v.is_number()) {
+            return v.get<float>();
+        }
+        if (v.is_string()) {
+            try {
+                return std::stof(v.get<std::string>());
+            } catch (...) {
+            }
+        }
+        return std::nullopt;
+    }
+
+    // Present only while a battle map is loaded
+    std::optional<map_index::Area> ReadMapArea(const json &j) {
+        if (!j.is_object() || !j.contains("map_min") || !j.contains("map_max")) {
+            return std::nullopt;
+        }
+        const json &lo = j["map_min"], &hi = j["map_max"];
+        if (!lo.is_array() || !hi.is_array() || lo.size() < 2 || hi.size() < 2) {
+            return std::nullopt;
+        }
+        const auto x0 = NumberOf(lo[0]), z0 = NumberOf(lo[1]), x1 = NumberOf(hi[0]), z1 = NumberOf(hi[1]);
+        if (!x0 || !z0 || !x1 || !z1 || *x0 == *x1 || *z0 == *z1) {
+            return std::nullopt;
+        }
+        return map_index::Area{*x0, *z0, *x1, *z1};
+    }
+
+    void ReadMission(const json &j, TelemetryUpdate &update) {
+        if (!j.is_object()) {
+            return;
+        }
+        if (const auto it = j.find("objectives"); it != j.end() && it->is_array()) {
+            for (const auto &objective: *it) {
+                if (objective.value("primary", false)) {
+                    update.missionObjective = objective.value("text", "");
+                    break;
+                }
+            }
+        }
+    }
+
+    // Empty hash when it can't be decoded
+    map_index::ImageSignature SignMapImage(const std::vector<uint8_t> &encoded) {
+        map_index::ImageSignature signature;
+        int width = 0, height = 0, channels = 0;
+        unsigned char *pixels =
+            stbi_load_from_memory(encoded.data(), static_cast<int>(encoded.size()), &width, &height, &channels, 0);
+        if (!pixels) {
+            app_log::warn(std::string("telemetry: could not decode map.img: ") + stbi_failure_reason());
+            return signature;
+        }
+        signature.phash = ImageUtils::PerceptualHash(pixels, width, height, channels);
+        ImageUtils::MeanColor(pixels, width, height, channels, signature.meanColor);
+        stbi_image_free(pixels);
+        return signature;
+    }
+} // namespace
+
+void TelemetryManager::Start(std::chrono::milliseconds pollInterval, UpdateCallback onUpdate) {
+    if (m_running.load()) {
         return;
     }
-
-    if (node.is_array()) {
-        for (const auto &entry: node) {
-            CollectPointsFromNode(entry, out);
-        }
-    }
-}
-}
-
-Uint32 EVENT_TELEMETRY_UPDATED = SDL_RegisterEvents(1);
-
-// Callback specifically for std::string (JSON endpoints)
-size_t StringWriteCallback(void* contents, size_t size, size_t nmemb, void* userp) {
-    size_t realsize = size * nmemb;
-    auto* str = static_cast<std::string*>(userp);
-    str->append(static_cast<char*>(contents), realsize);
-    return realsize;
-}
-
-// Callback specifically for std::vector<uint8_t> (Binary Image endpoints)
-size_t VectorWriteCallback(void* contents, size_t size, size_t nmemb, void* userp) {
-    size_t realsize = size * nmemb;
-    auto* vec = static_cast<std::vector<uint8_t>*>(userp);
-    auto* data = static_cast<uint8_t*>(contents);
-    vec->insert(vec->end(), data, data + realsize);
-    return realsize;
-}
-void TelemetryManager::Start(std::chrono::milliseconds poll_interval, UpdateCallback cb) {
-    if (m_Running.load()) return;
-
-    m_Callback = cb;
-    m_Interval = poll_interval;
-    m_Running.store(true);
-
-    m_Worker = std::thread(&TelemetryManager::WorkerLoop, this);
+    m_onUpdate = std::move(onUpdate);
+    m_interval = pollInterval;
+    m_running.store(true);
+    m_worker = std::thread(&TelemetryManager::WorkerLoop, this);
 }
 
 void TelemetryManager::Stop() {
-    if (!m_Running.load()) return;
-
-    m_Running.store(false);
-    m_Cv.notify_all();
-
-    if (m_Worker.joinable()) {
-        m_Worker.join();
+    if (!m_running.load()) {
+        return;
+    }
+    m_running.store(false);
+    m_wakeUp.notify_all();
+    if (m_worker.joinable()) {
+        m_worker.join();
     }
 }
 
 bool TelemetryManager::TryPopUpdate(TelemetryUpdate &out) {
-    std::lock_guard<std::mutex> lk(m_Mutex);
-    if (m_Queue.empty()) return false;
-
-    out = m_Queue.front();
-    m_Queue.pop_front();
+    std::lock_guard lock(m_mutex);
+    if (m_queue.empty()) {
+        return false;
+    }
+    out = std::move(m_queue.front());
+    m_queue.pop_front();
     return true;
 }
 
-// Parse indicators JSON (from /indicators)
-void TelemetryManager::ParseIndicators(const std::string &buf, TelemetryUpdate &telemetry_update, bool &indicators_valid) {
-    indicators_valid = false;
-    if (buf.empty()) return;
+void TelemetryManager::Publish(const TelemetryUpdate &update) {
+    {
+        std::lock_guard lock(m_mutex);
+        m_queue.push_back(update);
+        if (m_queue.size() > MAX_QUEUED_UPDATES) {
+            m_queue.pop_front();
+        }
+    }
+    if (!m_onUpdate) {
+        return;
+    }
     try {
-        const auto indicators_json = json::parse(buf);
-        indicators_valid = indicators_json.value("valid", false);
-        telemetry_update.unit_name = indicators_json.value("type", "");
-        telemetry_update.current_crew = indicators_json.value("crew_current", 0); //TODO: use getparty.size?
-        telemetry_update.total_crew = indicators_json.value("crew_total", 0);
-        telemetry_update.unit_speed = indicators_json.value("speed", 0);
+        m_onUpdate(update);
     } catch (const std::exception &e) {
-        app_log::error(std::string("telemetry_thread: indicators JSON parse error: ") + e.what());
+        app_log::error(std::string("telemetry: update callback threw: ") + e.what());
     }
-}
-
-// Parse map_info JSON (from /map_info.json)
-void TelemetryManager::ParseMapInfo(const std::string &buf, TelemetryUpdate &telemetry_update, bool &map_valid) {
-    map_valid = false;
-    if (buf.empty()) return;
-    try {
-        const auto map_info_json = json::parse(buf);
-        map_valid = map_info_json.value("valid", false);
-    } catch (const std::exception &e) {
-        app_log::error(std::string("telemetry_thread: map_info JSON parse error: ") + e.what());
-    }
-}
-
-// Parse map_info JSON (from /map_obj.json)
-void TelemetryManager::ParseMapObj(const std::string &buf, TelemetryUpdate &telemetry_update) {
-    telemetry_update.positions.clear();
-    if (buf.empty()) return;
-    try {
-        const auto map_objects_json = json::parse(buf);
-        CollectPointsFromNode(map_objects_json, telemetry_update.positions);
-    } catch (const std::exception &e) {
-        app_log::error(std::string("telemetry_thread: map_obj JSON parse error: ") + e.what());
-    }
-}
-
-inline int HexCharToInt(char c) {
-    if (c >= '0' && c <= '9') return c - '0';
-    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
-    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
-    return 0;
-}
-
-// Calculates Hamming distance between two arbitrarily long hex strings
-int StringHammingDistance(const std::string& hex1, const std::string& hex2) {
-    int bit_diff_total = 0;
-    const size_t shared_length = hex1.length() < hex2.length() ? hex1.length() : hex2.length();
-
-    for (size_t i = 0; i < shared_length; ++i) {
-        const int nibble1 = HexCharToInt(hex1[i]);
-        const int nibble2 = HexCharToInt(hex2[i]);
-
-        // XOR the two nibbles and count the differing bits.
-        bit_diff_total += __builtin_popcount(static_cast<unsigned int>(nibble1 ^ nibble2));
-    }
-
-    // Punish differing lengths (each missing hex char represents 4 missing bits).
-    bit_diff_total += std::abs(static_cast<int>(hex1.length()) - static_cast<int>(hex2.length())) * 4;
-
-    return bit_diff_total;
 }
 
 void TelemetryManager::WorkerLoop() {
     CURL *curl = curl_easy_init();
     if (!curl) {
-        app_log::error("status_thread: curl_easy_init failed");
+        app_log::error("telemetry: curl_easy_init failed");
         return;
     }
-
-    // Configure curl defaults once
     curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
     curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
     curl_easy_setopt(curl, CURLOPT_TIMEOUT_MS, 1500L);
+    curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT_MS, 500L);
+    map_index::Load();
 
-    const char *urls[] = {
-        "http://127.0.0.1:8111/indicators",
-        "http://127.0.0.1:8111/map_info.json",
-        "http://127.0.0.1:8111/map_obj.json"
-    };
-    constexpr size_t IDX_INDICATORS = 0;
-    constexpr size_t IDX_MAPINFO = 1;
-    constexpr size_t IDX_MAPOBJ = 2;
-    constexpr size_t url_count = std::size(urls);
+    int failedPolls = 0;
+    std::string indicatorsBody, stateBody, mapInfoBody, missionBody;
+    std::vector<uint8_t> imageBytes;
+    map_index::ImageSignature mapSignature;
 
-    constexpr auto map_img_url = "http://127.0.0.1:8111/map.img";
+    while (m_running.load()) {
+        bool gameResponded = false;
+        gameResponded |= Fetch(curl, INDICATORS_URL, indicatorsBody);
+        gameResponded |= Fetch(curl, STATE_URL, stateBody);
+        gameResponded |= Fetch(curl, MAP_INFO_URL, mapInfoBody);
+        gameResponded |= Fetch(curl, MISSION_URL, missionBody);
 
-    int fail_count = 0; // Thread-safe fail counter (non-static)
-    std::string buffers[3];
-    std::vector<uint8_t> mapImgBuf;
+        if (gameResponded) {
+            failedPolls = 0;
+            TelemetryUpdate update;
+            ReadIndicators(ParseJson(indicatorsBody, "indicators"), update);
+            ReadFlightState(ParseJson(stateBody, "state"), update);
+            ReadMission(ParseJson(missionBody, "mission"), update);
+            // Only a battle has a map: the hangar vehicle also reports indicators
+            const std::optional<map_index::Area> mapArea = ReadMapArea(ParseJson(mapInfoBody, "map_info"));
 
-    while (m_Running.load()) {
-        // Pre-allocate string buffers to avoid repeated allocations
-        buffers[IDX_INDICATORS].clear();
-        buffers[IDX_MAPINFO].clear();
-        buffers[IDX_MAPOBJ].clear();
-        mapImgBuf.clear();
-
-        bool fetched_any = false;
-
-        // Fetch JSON endpoints
-        curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, StringWriteCallback);
-        for (size_t i = 0; i < url_count; ++i) {
-            curl_easy_setopt(curl, CURLOPT_URL, urls[i]);
-            curl_easy_setopt(curl, CURLOPT_WRITEDATA, &buffers[i]);
-
-            CURLcode res = curl_easy_perform(curl);
-            if (res == CURLE_OK) {
-                long http_code = 0;
-                curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
-                if (http_code >= 200 && http_code < 300 && !buffers[i].empty()) {
-                    fetched_any = true;
+            if (mapArea) {
+                update.playerState = TelemetryUpdate::PlayerState::InMatch;
+                if (m_lastPlayerState != TelemetryUpdate::PlayerState::InMatch) {
+                    m_currentMap.clear();
+                    m_mapImage.reset();
+                    m_mapImageAttempts = 0;
                 }
-            }
-        }
-
-        if (fetched_any) {
-            TelemetryUpdate telemetry_update;
-            telemetry_update.Reset();
-
-            bool indicators_valid = false;
-            bool map_valid = false;
-
-            ParseIndicators(buffers[IDX_INDICATORS], telemetry_update, indicators_valid);
-            ParseMapInfo(buffers[IDX_MAPINFO], telemetry_update, map_valid);
-            ParseMapObj(buffers[IDX_MAPOBJ], telemetry_update);
-
-            if (telemetry_update.map_name.empty() && !m_Current_map.empty()) {
-                telemetry_update.map_name = m_Current_map;
-            }
-
-            bool got_map_img = false;
-            const bool should_fetch_map_img = indicators_valid && map_valid &&
-                                              telemetry_update.map_name.empty() && m_Current_map.empty();
-
-            // Fetch map image only while in match and map identity is still unknown.
-            if (should_fetch_map_img) {
-                curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, VectorWriteCallback);
-                curl_easy_setopt(curl, CURLOPT_URL, map_img_url);
-                curl_easy_setopt(curl, CURLOPT_WRITEDATA, &mapImgBuf);
-                CURLcode r = curl_easy_perform(curl);
-                if (r == CURLE_OK) {
-                    long http_code = 0;
-                    curl_easy_getinfo(curl, CURLINFO_RESPONSE_CODE, &http_code);
-                    if (http_code >= 200 && http_code < 300 && !mapImgBuf.empty()) {
-                        got_map_img = true;
+                // Fetched once per battle (retried while the map loads)
+                if (!m_mapImage && m_mapImageAttempts < MAX_MAP_IMAGE_ATTEMPTS) {
+                    ++m_mapImageAttempts;
+                    if (Fetch(curl, MAP_IMAGE_URL, imageBytes)) {
+                        m_mapImage = std::make_shared<const std::vector<uint8_t>>(imageBytes);
+                        mapSignature = SignMapImage(imageBytes);
                     }
                 }
-            }
-
-            if (got_map_img && telemetry_update.map_name.empty() && m_Current_map.empty()) {
-                int width, height, channels;
-                unsigned char* pixels = stbi_load_from_memory(
-                    mapImgBuf.data(),
-                    mapImgBuf.size(),
-                    &width,
-                    &height,
-                    &channels,
-                    0 // Tell stb to keep the original channel count
-                    );
-
-                if (pixels) {
-                    // Calculate the 64-bit dHash (using a 9x8 grid)
-                    std::string hash = ImageUtils::PHashFromRawPixels(pixels, width, height, channels);
-                    std::cout << "dHash: " << hash << std::endl;
-
-                    // Free the pixel memory allocated by stb_image
-                    stbi_image_free(pixels);
-
-                    // --- NEW HAMMING DISTANCE SEARCH ---
-                    int min_distance=64;
-                    std::string best_match = "unknownmap";
-                    for (const auto& [map_hash_str, map_name] : Constants::MAP_DHASHES) {
-                        int distance = StringHammingDistance(hash, map_hash_str);
-                        if (distance < min_distance) {
-                            min_distance = distance;
-                            best_match = map_name;
-                        }
+                if (m_currentMap.empty() && m_mapImage && !mapSignature.phash.empty()) {
+                    if (const auto match = map_index::Identify(mapSignature, mapArea)) {
+                        m_currentMap = match->image;
+                        app_log::info("telemetry: map recognised as " + match->image + " (" +
+                                      std::to_string(match->hashDistance) + " bits from the index)");
+                    } else if (m_mapImageAttempts == 1) {
+                        app_log::warn("telemetry: map not recognised (area " + std::to_string(mapArea->x0) + ", " +
+                                      std::to_string(mapArea->z0) + " to " + std::to_string(mapArea->x1) +
+                                      ", " + std::to_string(mapArea->z1) + ")");
+                        m_mapImageAttempts = MAX_MAP_IMAGE_ATTEMPTS;
                     }
-                    std::cout<<"best match: " << best_match << " " << min_distance << std::endl;
-
-                    telemetry_update.map_name = best_match;
-                    m_Current_map = best_match;
-
-
-
-                    // ------------------------------------
-
-                } else {
-                    std::cerr << "stb_image failed to decode the data. Reason: " << stbi_failure_reason() << std::endl;
                 }
-            }
-
-            // map_info.json == valid:false && indicators == valid:true -> player in hangar or lobby
-            // map_info.json == valid:true && indicators == valid:true -> player is in match
-            if (indicators_valid && map_valid) {
-                telemetry_update.player_state = TelemetryUpdate::PlayerState::InMatch;
-            } else if (indicators_valid && !map_valid) {
-                telemetry_update.player_state = TelemetryUpdate::PlayerState::InHangar;
-                m_Current_map.clear();
+                update.mapName = m_currentMap;
             } else {
-                telemetry_update.player_state = TelemetryUpdate::PlayerState::Unknown;
-                m_Current_map.clear();
+                update.playerState = TelemetryUpdate::PlayerState::InHangar;
             }
-
-            {
-                // Queue update with bounded buffer (max 16 items)
-                std::lock_guard lk(m_Mutex);
-                m_Queue.push_back(telemetry_update);
-                if (m_Queue.size() > 16) {
-                    m_Queue.pop_front();
-                }
-            }
-            m_Cv.notify_all();
-
-            if (m_Callback) {
-                try {
-                    m_Callback(telemetry_update);
-                } catch (const std::exception &e) {
-                    app_log::error(std::string("status_thread: user callback threw: ") + e.what());
-                }
-            }
-            fail_count = 0; // Reset on success
+            m_lastPlayerState = update.playerState;
+            Publish(update);
         } else {
-            // Log intermittently on failure
-            fail_count++;
-            if (fail_count % 10 == 0) {
-                app_log::warn("status_thread: failed to query status endpoint");
+            // Nothing on port 8111: the game isn't running
+            if (m_lastPlayerState != TelemetryUpdate::PlayerState::Unknown) {
+                m_lastPlayerState = TelemetryUpdate::PlayerState::Unknown;
+                Publish(TelemetryUpdate{});
+            }
+            if (++failedPolls % LOG_EVERY_N_FAILURES == 0) {
+                app_log::warn("telemetry: game not reachable on port 8111 (closed?)");
             }
         }
 
-        // Sleep with early exit
-        std::unique_lock<std::mutex> lk(m_Mutex);
-        m_Cv.wait_for(lk, m_Interval, [this] { return !m_Running.load(); });
+        std::unique_lock lock(m_mutex);
+        m_wakeUp.wait_for(lock, m_interval, [this] { return !m_running.load(); });
     }
-
     curl_easy_cleanup(curl);
 }

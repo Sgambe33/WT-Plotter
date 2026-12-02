@@ -6,7 +6,7 @@ include(FetchContent)
 FetchContent_Declare(
     imgui
     GIT_REPOSITORY https://github.com/ocornut/imgui.git
-    GIT_TAG        docking
+    GIT_TAG        5635ee045a44345c42ab906d341018a3123568a6
 )
 FetchContent_MakeAvailable(imgui)
 

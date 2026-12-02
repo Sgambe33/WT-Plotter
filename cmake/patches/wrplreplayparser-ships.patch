@@ -1,0 +1,124 @@
+diff --git a/replay/ecs/Unit.cpp b/replay/ecs/Unit.cpp
+index 3aa7507..00a2146 100644
+--- a/replay/ecs/Unit.cpp
++++ b/replay/ecs/Unit.cpp
+@@ -651,7 +651,10 @@ namespace unit {
+ 
+   void Tank::Load() {
+     std::string_view raw{raw_unit_name};
+-    if (raw.starts_with("tracked_vehicles/")) {
++    is_ship = raw.starts_with("ships/");
++    if (is_ship) {
++      unit_name = raw.substr(6); // "ships/us_destroyer_mitscher"
++    } else if (raw.starts_with("tracked_vehicles/")) {
+       unit_name = raw.substr(17);
+     } else if (raw.size() >= 11) {
+       unit_name = raw.substr(11);
+diff --git a/replay/events/BaseEntityES.cpp.inl b/replay/events/BaseEntityES.cpp.inl
+index 1a5c07a..682f0e9 100644
+--- a/replay/events/BaseEntityES.cpp.inl
++++ b/replay/events/BaseEntityES.cpp.inl
+@@ -53,9 +53,23 @@ static void on_aircraft_appear_es(const ecs::EventEntityCreated &evt,
+   G_ASSERT_LOG(unit__ref.unit->LoadFromStorage(unit_storage__aircraft), "Failed to load aircraft with uid {}", uid);
+ }
+ 
++// Ships are ground models on the network (same GM object id and position sync as tanks), so they get a
++// unit::Tank: that is what the GM position messages are applied to.
++static void on_ship_appear_es(const ecs::EventEntityCreated &evt,
++                              const WarShipModelStorageComponent &unit_storage__ship, const int &uid,
++                              unit::UnitRef &unit__ref, ecs::EntityManager &manager) {
++  G_ASSERT(unit__ref.unit == nullptr);
++  auto config = manager.owned_by->getConfig();
++  if (!config.tanks_enabled())
++    return;
++  auto &alloc = alias::get_unit_allocator(*manager.owned_by);
++  unit__ref.unit = &alloc.allocateOne<unit::Tank>(manager.owned_by, static_cast<uint16_t>(uid));
++  G_ASSERT_LOG(unit__ref.unit->LoadFromStorage(unit_storage__ship), "Failed to load ship with uid {}", uid);
++}
++
+ static void on_unit_disappear_es(const ecs::EventEntityDestroyed &evt, unit::UnitRef &unit__ref) {}
+ 
+-ECS_AFTER(on_aircraft_appear_es, on_tank_appear_es)
++ECS_AFTER(on_aircraft_appear_es, on_tank_appear_es, on_ship_appear_es)
+ static void after_unit_appear_es(const ecs::EventEntityCreated &evt, unit::UnitRef &unit__ref, const int &uid,
+                                  ecs::EntityManager &manager) {
+   if (unit__ref.unit) {
+diff --git a/replay/events/BaseEntityES.gen.es.cpp b/replay/events/BaseEntityES.gen.es.cpp
+index 9835d2d..8299e31 100644
+--- a/replay/events/BaseEntityES.gen.es.cpp
++++ b/replay/events/BaseEntityES.gen.es.cpp
+@@ -65,6 +65,37 @@ static ecs::EntitySystemDesc on_tank_appear_es_es_desc
+   ecs::empty_span(),
+   ecs::EventSetBuilder<ecs::EventEntityCreated>::build()
+ );
++static constexpr ecs::ComponentDesc on_ship_appear_es_comps[] =
++{
++//start of 1 rw components at [0]
++  {ECS_HASH("unit__ref"), ecs::ComponentTypeInfo<unit::UnitRef>()},
++//start of 2 ro components at [1]
++  {ECS_HASH("unit_storage__ship"), ecs::ComponentTypeInfo<WarShipModelStorageComponent>()},
++  {ECS_HASH("uid"), ecs::ComponentTypeInfo<int>()}
++};
++static void on_ship_appear_es_all_events(ecs::EntityManager &mgr, const ecs::Event &__restrict evt, const ecs::QueryView &__restrict components)
++{
++  G_FAST_ASSERT(evt.is<ecs::EventEntityCreated>());
++  auto comp = components.begin(), compE = components.end(); G_ASSERT(comp!=compE); do if (components.eid_refs[comp] != ecs::INVALID_ENTITY_ID) {
++    on_ship_appear_es(static_cast<const ecs::EventEntityCreated&>(evt)
++        , ECS_RO_COMP(on_ship_appear_es_comps, "unit_storage__ship", WarShipModelStorageComponent)
++    , ECS_RO_COMP(on_ship_appear_es_comps, "uid", int)
++    , ECS_RW_COMP(on_ship_appear_es_comps, "unit__ref", unit::UnitRef)
++    , mgr
++    );
++  } while (++comp != compE);
++}
++static ecs::EntitySystemDesc on_ship_appear_es_es_desc
++(
++  "on_ship_appear_es",
++  "replay/events/BaseEntityES.cpp.inl",
++  ecs::EntitySystemOps(on_ship_appear_es_all_events),
++  ecs::make_span(on_ship_appear_es_comps+0, 1)/*rw*/,
++  ecs::make_span(on_ship_appear_es_comps+1, 2)/*ro*/,
++  ecs::empty_span(),
++  ecs::empty_span(),
++  ecs::EventSetBuilder<ecs::EventEntityCreated>::build()
++);
+ static constexpr ecs::ComponentDesc on_aircraft_appear_es_comps[] =
+ {
+ //start of 1 rw components at [0]
+@@ -149,7 +180,7 @@ static ecs::EntitySystemDesc after_unit_appear_es_es_desc
+   ecs::empty_span(),
+   ecs::empty_span(),
+   ecs::EventSetBuilder<ecs::EventEntityCreated>::build()
+-,nullptr,nullptr,nullptr,"on_aircraft_appear_es,on_tank_appear_es");
++,nullptr,nullptr,nullptr,"on_aircraft_appear_es,on_tank_appear_es,on_ship_appear_es");
+ static constexpr ecs::ComponentDesc uid_entity_es_comps[] =
+ {
+ //start of 1 rw components at [0]
+diff --git a/replay/include/Unit.h b/replay/include/Unit.h
+index e9f5523..026bfbe 100644
+--- a/replay/include/Unit.h
++++ b/replay/include/Unit.h
+@@ -276,6 +276,8 @@ namespace unit {
+     uint16_t uid;
+     ecs::EntityId curr_eid;
+     UnitType unitType; // make into an enum, maybe match with gaijin enum? I know they have one iirc
++    /// A ship: a ground model (unit::Tank) whose unit name starts with "ships/"
++    bool is_ship = false;
+     std::string raw_unit_name{}; // as seen in data
+     std::string unit_name{}; // unit name with tankModel/ prefix removed
+     translate::translate_index_t name_index_shop{}; // name used in shop
+diff --git a/replay/mpi/PositionSync.cpp b/replay/mpi/PositionSync.cpp
+index 1a79858..df4cbae 100644
+--- a/replay/mpi/PositionSync.cpp
++++ b/replay/mpi/PositionSync.cpp
+@@ -448,6 +448,10 @@ bool dataSync::ParseVehicleInfo(ParserState &state, danet::BitStream &bs, TankRe
+       ref->location = unit_position;
+       tank->positions.checkAndPush(&state);
+     }
++    // Ships share the ground model sync up to the position; what follows has a different layout that
++    // isn't decoded. Each unit's data is its own delta-decoded stream, so stopping here loses nothing else.
++    if (ref->ref_1 && ref->ref_1->is_ship)
++      return true;
+     Point3 out_2;
+     if (ref->val1) {
+       RET_FAIL(bs.Read(out_2));

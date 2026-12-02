@@ -1,0 +1,26 @@
+diff --git a/replay/include/mpi/codegen/ReflectableObjects/MissionZone.h b/replay/include/mpi/codegen/ReflectableObjects/MissionZone.h
+index 8bf34a9..228d83e 100644
+--- a/replay/include/mpi/codegen/ReflectableObjects/MissionZone.h
++++ b/replay/include/mpi/codegen/ReflectableObjects/MissionZone.h
+@@ -4,6 +4,9 @@
+ class MissionZone : public danet::ReplicatedObject {
+ public:
+   MissionArea* area{};
++  // WT-Plotter patch: id into ParserState::missionAreas1. The area can be replicated after the zone,
++  // in which case `area` stays null; resolve it through this id instead.
++  uint32_t area_id = 0xFFFFFFFF;
+ public:
+   DECL_REPLICATION(MissionZone, danet::ReplicatedObject)
+   void drawObject() const override;
+diff --git a/replay/mpi/Replication.cpp b/replay/mpi/Replication.cpp
+index 2dad803..2e368ec 100644
+--- a/replay/mpi/Replication.cpp
++++ b/replay/mpi/Replication.cpp
+@@ -101,6 +101,7 @@ MissionZone *create_zone(danet::BitStream &bs, uint8_t zone_type, ParserState *s
+       area = state->missionAreas1[mission_area_id];
+     }
+     obj->area = *area->curr();
++    obj->area_id = mission_area_id; // WT-Plotter patch, see MissionZone::area_id
+     grow(state->Zones, state, zone_id + 1);
+     *state->Zones[zone_id]->reserveOne() = obj;
+     state->Zones[zone_id]->checkAndPush(state);

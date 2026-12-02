@@ -1,0 +1,44 @@
+diff --git a/replay/network/Connection.cpp b/replay/network/Connection.cpp
+index 44914a9..b15f28e 100644
+--- a/replay/network/Connection.cpp
++++ b/replay/network/Connection.cpp
+@@ -265,10 +265,16 @@ namespace net {
+       G_ASSERT(blockSizeBytes > 0);
+       BitSize_t startPos = bs.GetReadOffset();
+       if (DAGOR_LIKELY(mgr->getEntityTemplateId(resolvedEid) == ecs::INVALID_TEMPLATE_INDEX)) {
+-        ecs::EntityId eid = deserializeConstruction(bs, serverEid, blockSizeBytes, compression_ratio);
+-
++        // An entity whose components can't be decoded (a component format changed in a game update) is
++        // skipped: the block size says where the next entity starts, so the rest of the replay still parses
++        ecs::EntityId eid;
++        try {
++          eid = deserializeConstruction(bs, serverEid, blockSizeBytes, compression_ratio);
++        } catch (const ExceptionException &) {
++          eid = ecs::INVALID_ENTITY_ID;
++        }
+         if (!eid)
+-          EXCEPTION("Construction of entity of eid {:#x} failed", serverEid);
++          CONN_LOGE("Skipped entity {:#x}: its construction could not be decoded", serverEid);
+       } else // if you make a replay of the hangar (dont ask) then this cam
+         CONN_LOGE("Attempt to create already existing network entity {}<{}>", serverEid,
+                   mgr->getEntityTemplateName(resolvedEid));
+@@ -354,7 +360,7 @@ namespace net {
+     // LOG("deserializing for entity {:#x} of template {}", serverId, templName);
+ 
+     if (!deserializeComponentConstruction(serverTemplate, bs, ainit, ncomp))
+-      EXCEPTION("Failed to deserializeComponentConstruction");
++      return ecs::INVALID_ENTITY_ID;
+ 
+     ecs::EntityId srvEid(serverId);
+     // ecs::ComponentTypeInfo<ecs::EntityId>::typed
+@@ -485,8 +491,8 @@ namespace net {
+       // LOG("comp: {}; bs_readoffs: {}", comp, bs.GetReadOffset());
+       // std::cout << comp << " : " << bs.GetReadOffset() << "\n";
+       if (comp >= templateComponentsCount) {
+-        EXCEPTION("Invalid template component index {} for template local idx {}<{}> (count {})", comp, server_template,
+-                  serverTemplates[server_template].c_str(), templateComponentsCount);
++        CONN_LOGE("Invalid template component index {} for template local idx {}<{}> (count {})", comp,
++                  server_template, serverTemplates[server_template].c_str(), templateComponentsCount);
+         return false;
+       }
+ 

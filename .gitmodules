@@ -1,3 +1,4 @@
-[submodule "libs/wrpl_parser"]
-	path = libs/WRPL_parser
-	url = https://github.com/Sgambe33/WRPL_parser
+[submodule "libs/WrplReplayParser"]
+	path = libs/WrplReplayParser
+	url = https://github.com/LivingTheDagor/WrplReplayParser
+	branch = develop

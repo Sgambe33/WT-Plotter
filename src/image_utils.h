@@ -1,112 +1,112 @@
-#include <cstdint>
-#include <iostream>
-#include <vector>
-#include <string>
-#include <cmath>
+#ifndef IMAGE_UTILS_H
+#define IMAGE_UTILS_H
+
+// Perceptual image hashing, to recognise the live map image (map_index.h).
+
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <iomanip>
 #include <sstream>
+#include <string>
+#include <vector>
 
 namespace ImageUtils {
-
-constexpr double PI = 3.14159265358979323846;
-
-// Helper to get grayscale value
-inline uint8_t GetGrayscale(const uint8_t* pixel, int channels) {
-    if (channels >= 3) {
-        return static_cast<uint8_t>((pixel[0] * 299 + pixel[1] * 587 + pixel[2] * 114) / 1000);
+    inline uint8_t Luma(const uint8_t *pixel, int channels) {
+        if (channels >= 3) {
+            return static_cast<uint8_t>((pixel[0] * 299 + pixel[1] * 587 + pixel[2] * 114) / 1000);
+        }
+        return pixel[0];
     }
-    return pixel[0];
-}
 
-// The standalone pHash generator
-std::string PHashFromRawPixels(const uint8_t* data, int width, int height, int channels) {
-    if (!data || width <= 0 || height <= 0 || channels <= 0) return "";
+    // Average RGB of the pixels that aren't mostly transparent
+    inline void MeanColor(const uint8_t *pixels, int width, int height, int channels, float out[3]) {
+        double sum[3] = {0, 0, 0};
+        size_t count = 0;
+        for (size_t i = 0, n = static_cast<size_t>(width) * height; i < n; ++i) {
+            const uint8_t *px = pixels + i * channels;
+            if (channels == 4 && px[3] < 128) {
+                continue;
+            }
+            for (int c = 0; c < 3; ++c) {
+                sum[c] += px[channels >= 3 ? c : 0];
+            }
+            ++count;
+        }
+        for (int c = 0; c < 3; ++c) {
+            out[c] = count ? static_cast<float>(sum[c] / count) : 0.0f;
+        }
+    }
 
-    const int SIZE = 32;       // Scale to 32x32
-    const int HASH_SIZE = 8;   // We only want the top-left 8x8 of the DCT
+    // 64-bit perceptual hash (pHash) as 16 hex digits; empty for invalid input.
+    // Compare hashes by Hamming distance.
+    inline std::string PerceptualHash(const uint8_t *pixels, int width, int height, int channels) {
+        if (!pixels || width <= 0 || height <= 0 || channels <= 0) {
+            return {};
+        }
+        constexpr double PI = 3.14159265358979323846;
+        constexpr int SAMPLE_SIZE = 32;
+        constexpr int HASH_SIZE = 8;
 
-    // 1. Box-Sample Downscale to 32x32 Grayscale
-    std::vector<double> img32(SIZE * SIZE, 0.0);
-
-    for (int y = 0; y < SIZE; ++y) {
-        for (int x = 0; x < SIZE; ++x) {
-            int startX = (x * width) / SIZE;
-            int endX   = ((x + 1) * width) / SIZE;
-            int startY = (y * height) / SIZE;
-            int endY   = ((y + 1) * height) / SIZE;
-
-            double sum = 0;
-            int count = 0;
-            for (int py = startY; py < endY; ++py) {
-                for (int px = startX; px < endX; ++px) {
-                    int srcIdx = (py * width + px) * channels;
-                    sum += GetGrayscale(&data[srcIdx], channels);
-                    count++;
+        // Box-sample to 32x32 grey
+        std::vector<double> grey(SAMPLE_SIZE * SAMPLE_SIZE, 0.0);
+        for (int y = 0; y < SAMPLE_SIZE; ++y) {
+            for (int x = 0; x < SAMPLE_SIZE; ++x) {
+                const int x0 = x * width / SAMPLE_SIZE, x1 = (x + 1) * width / SAMPLE_SIZE;
+                const int y0 = y * height / SAMPLE_SIZE, y1 = (y + 1) * height / SAMPLE_SIZE;
+                double sum = 0.0;
+                int count = 0;
+                for (int py = y0; py < y1; ++py) {
+                    for (int px = x0; px < x1; ++px) {
+                        sum += Luma(&pixels[(py * width + px) * channels], channels);
+                        ++count;
+                    }
+                }
+                if (count > 0) {
+                    grey[y * SAMPLE_SIZE + x] = sum / count;
                 }
             }
-            if (count > 0) {
-                img32[y * SIZE + x] = sum / count;
+        }
+
+        // DCT-II basis for the 8x8 lowest frequencies
+        std::vector<std::vector<double>> basis(HASH_SIZE, std::vector<double>(SAMPLE_SIZE));
+        for (int u = 0; u < HASH_SIZE; ++u) {
+            for (int i = 0; i < SAMPLE_SIZE; ++i) {
+                basis[u][i] = std::cos(PI * u * (2.0 * i + 1.0) / (2.0 * SAMPLE_SIZE));
             }
         }
-    }
 
-    // 2. Precompute Cosine tables for massive speed boost
-    // Formula: cos(PI * u * (2x + 1) / (2 * SIZE))
-    std::vector<std::vector<double>> cosTable(HASH_SIZE, std::vector<double>(SIZE));
-    for (int u = 0; u < HASH_SIZE; ++u) {
-        for (int i = 0; i < SIZE; ++i) {
-            cosTable[u][i] = std::cos(PI * u * (2.0 * i + 1.0) / (2.0 * SIZE));
-        }
-    }
-
-    // 3. Compute 2D DCT (Only for the top-left 8x8 block!)
-    // By restricting u and v to HASH_SIZE, we avoid 90% of the useless math
-    std::vector<double> dctBlock(HASH_SIZE * HASH_SIZE, 0.0);
-
-    for (int u = 0; u < HASH_SIZE; ++u) {
-        for (int v = 0; v < HASH_SIZE; ++v) {
-            double sum = 0.0;
-            for (int i = 0; i < SIZE; ++i) {
-                for (int j = 0; j < SIZE; ++j) {
-                    sum += img32[i * SIZE + j] * cosTable[u][i] * cosTable[v][j];
+        std::vector<double> dct(HASH_SIZE * HASH_SIZE, 0.0);
+        for (int u = 0; u < HASH_SIZE; ++u) {
+            for (int v = 0; v < HASH_SIZE; ++v) {
+                double sum = 0.0;
+                for (int i = 0; i < SAMPLE_SIZE; ++i) {
+                    for (int j = 0; j < SAMPLE_SIZE; ++j) {
+                        sum += grey[i * SAMPLE_SIZE + j] * basis[u][i] * basis[v][j];
+                    }
                 }
+                const double cu = u == 0 ? std::sqrt(1.0 / SAMPLE_SIZE) : std::sqrt(2.0 / SAMPLE_SIZE);
+                const double cv = v == 0 ? std::sqrt(1.0 / SAMPLE_SIZE) : std::sqrt(2.0 / SAMPLE_SIZE);
+                dct[u * HASH_SIZE + v] = cu * cv * sum;
             }
-
-            // Apply Orthogonal DCT-II Scaling
-            double cu = (u == 0) ? std::sqrt(1.0 / SIZE) : std::sqrt(2.0 / SIZE);
-            double cv = (v == 0) ? std::sqrt(1.0 / SIZE) : std::sqrt(2.0 / SIZE);
-            dctBlock[u * HASH_SIZE + v] = cu * cv * sum;
         }
-    }
 
-    // 4. Extract the 64 DCT values, skipping the DC component at [0,0]
-    std::vector<double> dctValues;
-    dctValues.reserve(HASH_SIZE * HASH_SIZE - 1);
-    for (int i = 0; i < HASH_SIZE * HASH_SIZE; ++i) {
-        if (i != 0) { // Skip [0,0] so brightness doesn't affect the hash
-            dctValues.push_back(dctBlock[i]);
+        // Median without the DC term, so brightness doesn't matter
+        std::vector<double> sorted(dct.begin() + 1, dct.end());
+        std::sort(sorted.begin(), sorted.end());
+        const double median = sorted[sorted.size() / 2];
+
+        uint64_t hash = 0;
+        for (int i = 0; i < HASH_SIZE * HASH_SIZE; ++i) {
+            if (dct[i] > median) {
+                hash |= 1ULL << (63 - i);
+            }
         }
+
+        std::ostringstream out;
+        out << std::hex << std::setw(16) << std::setfill('0') << hash;
+        return out.str();
     }
-
-    // 5. Calculate Median
-    std::vector<double> sortedValues = dctValues;
-    std::sort(sortedValues.begin(), sortedValues.end());
-    double median = sortedValues[sortedValues.size() / 2];
-
-    // 6. Build the 64-bit Hash
-    uint64_t hashVal = 0;
-    for (int i = 0; i < HASH_SIZE * HASH_SIZE; ++i) {
-        // Set the bit if the frequency is above the median
-        if (dctBlock[i] > median) {
-            // We construct it bit-by-bit into a 64-bit unsigned integer
-            hashVal |= (1ULL << (63 - i));
-        }
-    }
-
-    // 7. Format as 16-character Hex String
-    std::ostringstream oss;
-    oss << std::hex << std::setw(16) << std::setfill('0') << hashVal;
-    return oss.str();
 }
-}
+
+#endif // IMAGE_UTILS_H

@@ -3,3 +3,14 @@ cmake-build-*/
 external/
 .idea
 discord_social_sdk
+dist/
+*.zip
+.DS_Store
+
+cookies.txt
+cookie.txt
+
+__pycache__/
+sessions.txt
+tools/*_ids.txt
+tools/*_ids.jsonl

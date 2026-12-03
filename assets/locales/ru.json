@@ -210,7 +210,6 @@
   "No heightmap was extracted for this level, so the 3D terrain is flat.": "Для этого уровня нет карты высот, поэтому рельеф в 3D плоский.",
   "Aircraft": "Авиация",
   "Names": "Имена",
-  "Follow me": "Следовать за мной",
   "Height x%.1f": "Высота x%.1f",
   "Vertical exaggeration of terrain and altitudes": "Вертикальное преувеличение рельефа и высот",
   "Reset view": "Сбросить вид",
@@ -242,5 +241,18 @@
   "Server replay auto-download is off": "Автозагрузка серверных повторов выключена",
   "Checking for map data updates...": "Проверка обновлений карт...",
   "Updating map data %d / %d": "Обновление данных карт %d / %d",
-  "Map data update failed": "Не удалось обновить данные карт"
+  "Map data update failed": "Не удалось обновить данные карт",
+  "Allied team": "Союзники",
+  "Default colors": "Цвета по умолчанию",
+  "Trail thickness": "Толщина следа",
+  "Ordnance": "Боеприпасы",
+  "Rockets and missiles": "Ракеты и НАР",
+  "Bombs": "Бомбы",
+  "Jettisoned stores": "Сброшенные подвесы",
+  "Free camera": "Свободная камера",
+  "Keep the camera on this player": "Держать камеру на этом игроке",
+  "Rocket or missile": "Ракета",
+  "Bomb": "Бомба",
+  "Jettisoned store": "Сброшенный подвес",
+  "%.0f m ASL": "%.0f м над уровнем моря"
 }

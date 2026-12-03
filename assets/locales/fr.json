@@ -210,7 +210,6 @@
   "No heightmap was extracted for this level, so the 3D terrain is flat.": "Aucune carte des hauteurs pour ce niveau : le terrain 3D est plat.",
   "Aircraft": "Avions",
   "Names": "Noms",
-  "Follow me": "Me suivre",
   "Height x%.1f": "Hauteur x%.1f",
   "Vertical exaggeration of terrain and altitudes": "Exagération verticale du terrain et des altitudes",
   "Reset view": "Réinitialiser la vue",
@@ -242,5 +241,18 @@
   "Server replay auto-download is off": "Téléchargement auto des replays serveur désactivé",
   "Checking for map data updates...": "Recherche de mises à jour des cartes...",
   "Updating map data %d / %d": "Mise à jour des cartes %d / %d",
-  "Map data update failed": "Échec de la mise à jour des cartes"
+  "Map data update failed": "Échec de la mise à jour des cartes",
+  "Allied team": "Équipe alliée",
+  "Default colors": "Couleurs par défaut",
+  "Trail thickness": "Épaisseur des traces",
+  "Ordnance": "Munitions",
+  "Rockets and missiles": "Roquettes et missiles",
+  "Bombs": "Bombes",
+  "Jettisoned stores": "Charges larguées",
+  "Free camera": "Caméra libre",
+  "Keep the camera on this player": "Garder la caméra sur ce joueur",
+  "Rocket or missile": "Roquette ou missile",
+  "Bomb": "Bombe",
+  "Jettisoned store": "Charge larguée",
+  "%.0f m ASL": "%.0f m d'altitude"
 }

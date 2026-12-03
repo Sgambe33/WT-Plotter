@@ -1,0 +1,7 @@
+# LF for files used inside the Linux build containers
+*.sh text eol=lf
+*.patch text eol=lf
+*.Dockerfile text eol=lf
+
+# Data files are compared byte for byte with the repository: no line-ending conversion
+assets/** -text

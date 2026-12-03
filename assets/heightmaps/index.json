@@ -1,0 +1,2183 @@
+{
+ "levels": {
+  "air_afghan": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 5342.18359375,
+   "minHeight": 1446.912841796875,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
+  "air_afghan_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 5341.85546875,
+   "minHeight": 1440.2657470703125,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_africa_desert": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 345.42572021484375,
+   "minHeight": -1.5151329040527344,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
+  },
+  "air_africa_desert_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 346.4020080566406,
+   "minHeight": -0.7003040909767151,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "air_archipelago": {
+   "cellSize": 256.0,
+   "height": 1024,
+   "maxHeight": 4969.984375,
+   "minHeight": -30.013809204101562,
+   "originX": -130976.0,
+   "originZ": -130976.0,
+   "width": 1024
+  },
+  "air_archipelago_lmesh": {
+   "cellSize": 255.9375,
+   "height": 1024,
+   "maxHeight": 4969.966796875,
+   "minHeight": -29.832380294799805,
+   "originX": -130944.03125,
+   "originZ": -130944.03125,
+   "width": 1024
+  },
+  "air_denmark_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 144.876708984375,
+   "minHeight": -50.00012969970703,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_equatorial_island_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 2898.612548828125,
+   "minHeight": -155.0,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_falklands": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 585.5330810546875,
+   "minHeight": -100.00668334960938,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
+  "air_falklands_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 589.238525390625,
+   "minHeight": -99.99542236328125,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_grand_canyon": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 4499.9609375,
+   "minHeight": -89.36644744873047,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
+  "air_grand_canyon_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 4499.99365234375,
+   "minHeight": -98.70127868652344,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_israel_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 2814.89990234375,
+   "minHeight": -377.8699951171875,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_kamchatka": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 4224.1455078125,
+   "minHeight": -69.99766540527344,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
+  "air_kamchatka_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 4233.9921875,
+   "minHeight": -69.9139633178711,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_ladoga_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 76.85543823242188,
+   "minHeight": 10.243724822998047,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "air_mysterious_valley_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 3096.0,
+   "minHeight": 68.86448669433594,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_normandy_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 316.3734130859375,
+   "minHeight": -19.99848747253418,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "air_pyrenees": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 4155.41357421875,
+   "minHeight": 159.93846130371094,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
+  "air_pyrenees_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 4171.29541015625,
+   "minHeight": 160.0,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_race_phiphi_islands_lmesh": {
+   "cellSize": 31.984375,
+   "height": 256,
+   "maxHeight": 322.8384704589844,
+   "minHeight": -84.38851165771484,
+   "originX": -4080.0078125,
+   "originZ": -4080.0078125,
+   "width": 256
+  },
+  "air_skyscraper_city_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 5141.6455078125,
+   "minHeight": -58.56972885131836,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "air_smolensk_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 274.79937744140625,
+   "minHeight": -12.003396034240723,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_south_eastern_city": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 1222.625244140625,
+   "minHeight": -50.01959228515625,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
+  "air_south_eastern_city_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 1223.69921875,
+   "minHeight": -50.0,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_southeastern_cliffs_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 7523.39013671875,
+   "minHeight": -237.91226196289062,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "air_vietnam_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 1481.6981201171875,
+   "minHeight": -49.47665786743164,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "arcade_africa_canyon_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2260.62060546875,
+   "minHeight": -563.7408447265625,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_africa_seashore_lmesh": {
+   "cellSize": 63.96875,
+   "height": 256,
+   "maxHeight": 1214.1248779296875,
+   "minHeight": -624.6611328125,
+   "originX": -8160.015625,
+   "originZ": -8160.015625,
+   "width": 256
+  },
+  "arcade_alps_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 5594.48095703125,
+   "minHeight": -447.5038146972656,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_asia_4roads_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 6361.17041015625,
+   "minHeight": -31.036123275756836,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_canyon_snow_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2936.374267578125,
+   "minHeight": -252.9857177734375,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_ireland_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2928.177490234375,
+   "minHeight": -269.9796142578125,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_mediterranean_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2590.93505859375,
+   "minHeight": -214.55335998535156,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_norway_fjords_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2766.277099609375,
+   "minHeight": -235.09677124023438,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_norway_green_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 4008.46435546875,
+   "minHeight": -531.2374877929688,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_norway_plain_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 4041.475341796875,
+   "minHeight": -587.8861694335938,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_phiphi_crater_rocks_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 4547.36572265625,
+   "minHeight": -500.0832824707031,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_rice_terraces_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2999.677001953125,
+   "minHeight": -367.2398986816406,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_snow_rocks_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2701.629150390625,
+   "minHeight": -87.06501770019531,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "arcade_tabletop_mountain_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 3044.3740234375,
+   "minHeight": -2332.9619140625,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "arcade_zhang_park_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2501.225830078125,
+   "minHeight": -390.0428161621094,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_abandoned_factory": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 38.71775436401367,
+   "minHeight": -12.300602912902832,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_abandoned_factory_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 123.57777404785156,
+   "minHeight": -79.63560485839844,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_abandoned_town": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 389.3593444824219,
+   "minHeight": 109.05429077148438,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_abandoned_town_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 2487.92919921875,
+   "minHeight": -20.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_africa_desert": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 137.00973510742188,
+   "minHeight": -0.41130828857421875,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_africa_desert_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 346.9689636230469,
+   "minHeight": -1.3904354572296143,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_alaska_town": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 81.4018325805664,
+   "minHeight": -28.857662200927734,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_alaska_town_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1966.2203369140625,
+   "minHeight": -109.47100067138672,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_american_valley": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 87.3759536743164,
+   "minHeight": -37.373023986816406,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_american_valley_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 736.0376586914062,
+   "minHeight": -30.850982666015625,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_aral_sea": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 80.10055541992188,
+   "minHeight": -0.21658706665039062,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_aral_sea_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 620.5155029296875,
+   "minHeight": -41.855098724365234,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_arctic": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 98.3938980102539,
+   "minHeight": -21.73940658569336,
+   "originX": 1.5,
+   "originZ": 1.5,
+   "width": 1024
+  },
+  "avg_arctic_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 96.42646026611328,
+   "minHeight": -23.330785751342773,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_ardennes": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 320.1103210449219,
+   "minHeight": 218.0447998046875,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_ardennes_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 353.537841796875,
+   "minHeight": -25.67356300354004,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_ardennes_snow": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 320.1103210449219,
+   "minHeight": 218.0447998046875,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_ardennes_snow_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 353.537841796875,
+   "minHeight": -25.67356300354004,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_berlin": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 74.94992065429688,
+   "minHeight": 14.999053955078125,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_berlin_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 200.40940856933594,
+   "minHeight": -7.81265926361084,
+   "originX": -28640.015625,
+   "originZ": -45024.015625,
+   "width": 1024
+  },
+  "avg_breslau": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 15.814679145812988,
+   "minHeight": -9.046418190002441,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_breslau_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 17.199119567871094,
+   "minHeight": -9.726529121398926,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_container_port": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 13.29098892211914,
+   "minHeight": -17.4189510345459,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_container_port_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 193.41580200195312,
+   "minHeight": -18.29906463623047,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_eastern_europe": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 53.461158752441406,
+   "minHeight": -7.300755500793457,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_eastern_europe_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 126.33858489990234,
+   "minHeight": -23.526168823242188,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_egypt_sinai": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 919.65234375,
+   "minHeight": 618.050048828125,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_egypt_sinai_lmesh": {
+   "cellSize": 127.9375,
+   "height": 1024,
+   "maxHeight": 1473.9971923828125,
+   "minHeight": -20.00206184387207,
+   "originX": -65472.03125,
+   "originZ": -65472.03125,
+   "width": 1024
+  },
+  "avg_european_fortress": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 58.165008544921875,
+   "minHeight": -11.873167037963867,
+   "originX": -2047.0,
+   "originZ": -4095.0,
+   "width": 1024
+  },
+  "avg_european_fortress_lmesh": {
+   "cellSize": 63.984375,
+   "height": 512,
+   "maxHeight": 730.6776123046875,
+   "minHeight": -17.502138137817383,
+   "originX": -16352.0078125,
+   "originZ": -16352.0078125,
+   "width": 512
+  },
+  "avg_falklands": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 86.33883666992188,
+   "minHeight": -74.57962799072266,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_falklands_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 591.474609375,
+   "minHeight": -110.0,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "avg_finland": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 109.89060974121094,
+   "minHeight": -9.453010559082031,
+   "originX": 0.5,
+   "originZ": 0.5,
+   "width": 1024
+  },
+  "avg_finland_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 173.98631286621094,
+   "minHeight": -9.355051040649414,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_football_field": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 32.357887268066406,
+   "minHeight": 7.426596641540527,
+   "originX": -1023.5,
+   "originZ": -1023.5,
+   "width": 1024
+  },
+  "avg_football_field_lmesh": {
+   "cellSize": 31.984375,
+   "height": 256,
+   "maxHeight": 252.19137573242188,
+   "minHeight": 0.013120533898472786,
+   "originX": -4080.0078125,
+   "originZ": -4080.0078125,
+   "width": 256
+  },
+  "avg_fulda": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 239.44137573242188,
+   "minHeight": 96.55248260498047,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_fulda_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 632.1597290039062,
+   "minHeight": -12.247504234313965,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_greece": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 203.64353942871094,
+   "minHeight": -40.394371032714844,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_greece_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1339.1561279296875,
+   "minHeight": -80.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_guadalcanal": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 219.29730224609375,
+   "minHeight": -443.0301513671875,
+   "originX": 1.5,
+   "originZ": 1.5,
+   "width": 1024
+  },
+  "avg_guadalcanal_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1972.3936767578125,
+   "minHeight": -478.5,
+   "originX": -12256.015625,
+   "originZ": -28640.015625,
+   "width": 1024
+  },
+  "avg_hurtgen": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 66.14352416992188,
+   "minHeight": -17.856292724609375,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_hurtgen_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 143.68771362304688,
+   "minHeight": -23.99940299987793,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_iberian_castle": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 103.4736099243164,
+   "minHeight": 0.0042572021484375,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_iberian_castle_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 355.5919494628906,
+   "minHeight": 0.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_ireland": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 662.845703125,
+   "minHeight": -99.09269714355469,
+   "originX": 0.5,
+   "originZ": 0.5,
+   "width": 1024
+  },
+  "avg_ireland_lmesh": {
+   "cellSize": 63.984375,
+   "height": 512,
+   "maxHeight": 2922.952880859375,
+   "minHeight": -283.33343505859375,
+   "originX": -16352.0078125,
+   "originZ": -16352.0078125,
+   "width": 512
+  },
+  "avg_israel": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 26.321266174316406,
+   "minHeight": -41.391685485839844,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_israel_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1341.32177734375,
+   "minHeight": -41.39140319824219,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_japan": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 678.826171875,
+   "minHeight": 312.845947265625,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_japan_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1619.214111328125,
+   "minHeight": -1221.8724365234375,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_karantan": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 74.92771911621094,
+   "minHeight": -0.00115966796875,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_karantan_lmesh": {
+   "cellSize": 31.984375,
+   "height": 256,
+   "maxHeight": 74.657470703125,
+   "minHeight": 0.14051705598831177,
+   "originX": -2032.0078125,
+   "originZ": -2032.0078125,
+   "width": 256
+  },
+  "avg_karelia_forest_a": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 336.6952819824219,
+   "minHeight": -16.122589111328125,
+   "originX": 4096.0,
+   "originZ": -2048.0,
+   "width": 1024
+  },
+  "avg_karelia_forest_a_lmesh": {
+   "cellSize": 63.984375,
+   "height": 512,
+   "maxHeight": 798.677734375,
+   "minHeight": -17.536277770996094,
+   "originX": -16352.0078125,
+   "originZ": -16352.0078125,
+   "width": 512
+  },
+  "avg_karpaty_passage": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 458.2636413574219,
+   "minHeight": 252.82301330566406,
+   "originX": 0.5,
+   "originZ": 0.5,
+   "width": 1024
+  },
+  "avg_karpaty_passage_lmesh": {
+   "cellSize": 63.984375,
+   "height": 512,
+   "maxHeight": 794.7937622070312,
+   "minHeight": 19.629680633544922,
+   "originX": -16352.0078125,
+   "originZ": -16352.0078125,
+   "width": 512
+  },
+  "avg_korea_lake": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 499.3203125,
+   "minHeight": 328.38604736328125,
+   "originX": 0.5,
+   "originZ": 0.5,
+   "width": 1024
+  },
+  "avg_korea_lake_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1415.47607421875,
+   "minHeight": 115.60987854003906,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_krymsk": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 408.7148132324219,
+   "minHeight": 135.96652221679688,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_krymsk_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1180.0120849609375,
+   "minHeight": -96.12014770507812,
+   "originX": -36832.015625,
+   "originZ": -49120.015625,
+   "width": 1024
+  },
+  "avg_kursk_villages": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 81.00778198242188,
+   "minHeight": -25.950881958007812,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_kursk_villages_lmesh": {
+   "cellSize": 63.984375,
+   "height": 1024,
+   "maxHeight": 115.95964813232422,
+   "minHeight": -25.950000762939453,
+   "originX": -40928.0078125,
+   "originZ": -40928.0078125,
+   "width": 1024
+  },
+  "avg_lazzaro_italy_new_city": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 421.2265319824219,
+   "minHeight": -69.21844482421875,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_lazzaro_italy_new_city_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1674.8671875,
+   "minHeight": -59.80207443237305,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_maginot_rework": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 42.632484436035156,
+   "minHeight": -5.817166328430176,
+   "originX": 0.75,
+   "originZ": 0.75,
+   "width": 1024
+  },
+  "avg_mozdok": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 97.18161010742188,
+   "minHeight": -93.97071838378906,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_mozdok_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 4410.7412109375,
+   "minHeight": -300.9953308105469,
+   "originX": -20448.015625,
+   "originZ": -45024.015625,
+   "width": 1024
+  },
+  "avg_netherlands": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 34.371070861816406,
+   "minHeight": -32.94783020019531,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_netherlands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 126.09563446044922,
+   "minHeight": -32.94378662109375,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_normandy": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 124.78611755371094,
+   "minHeight": -22.09796142578125,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_normandy_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 316.3734130859375,
+   "minHeight": -21.204172134399414,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_northern_india": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 1504.904296875,
+   "minHeight": 862.8007202148438,
+   "originX": -4095.0,
+   "originZ": -4095.0,
+   "width": 1024
+  },
+  "avg_northern_india_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 3439.80224609375,
+   "minHeight": 603.9882202148438,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "avg_northern_valley": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 613.6943359375,
+   "minHeight": -7.739990234375,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_northern_valley_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 3695.822265625,
+   "minHeight": -26.306411743164062,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_nuclear_incident": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 81.4018325805664,
+   "minHeight": -28.857662200927734,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_nuclear_incident_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1966.2203369140625,
+   "minHeight": -109.47100067138672,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_poland": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 43.285133361816406,
+   "minHeight": -16.855680465698242,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_poland_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 200.79989624023438,
+   "minHeight": -9.522786140441895,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_poland_snow": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 43.23386001586914,
+   "minHeight": -9.922713279724121,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_poland_snow_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 200.8000030517578,
+   "minHeight": -9.229425430297852,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_port_novorossiysk": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 337.4042663574219,
+   "minHeight": -47.466835021972656,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_port_novorossiysk_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1132.760986328125,
+   "minHeight": -51.035362243652344,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_red_desert": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 283.4662780761719,
+   "minHeight": 180.8265380859375,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_red_desert_lmesh": {
+   "cellSize": 63.984375,
+   "height": 1024,
+   "maxHeight": 1111.527587890625,
+   "minHeight": 87.95692443847656,
+   "originX": -32736.0078125,
+   "originZ": -32736.0078125,
+   "width": 1024
+  },
+  "avg_rheinland": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 41.475074768066406,
+   "minHeight": 8.613977432250977,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_rheinland_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 282.5313720703125,
+   "minHeight": -9.957255363464355,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_sector_montmedy": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 89.93844604492188,
+   "minHeight": -46.545082092285156,
+   "originX": -4095.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_sector_montmedy_lmesh": {
+   "cellSize": 63.984375,
+   "height": 1024,
+   "maxHeight": 301.044677734375,
+   "minHeight": -40.96158218383789,
+   "originX": -32736.0078125,
+   "originZ": -32736.0078125,
+   "width": 1024
+  },
+  "avg_sector_montmedy_snow": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 89.93844604492188,
+   "minHeight": -46.545082092285156,
+   "originX": -4095.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_sector_montmedy_snow_lmesh": {
+   "cellSize": 63.984375,
+   "height": 1024,
+   "maxHeight": 301.044677734375,
+   "minHeight": -40.960636138916016,
+   "originX": -32736.0078125,
+   "originZ": -32736.0078125,
+   "width": 1024
+  },
+  "avg_snow_alps": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 386.3915710449219,
+   "minHeight": 163.93603515625,
+   "originX": 0.5,
+   "originZ": 0.5,
+   "width": 1024
+  },
+  "avg_snow_alps_lmesh": {
+   "cellSize": 63.984375,
+   "height": 1024,
+   "maxHeight": 3487.634521484375,
+   "minHeight": -0.6863114833831787,
+   "originX": -32736.0078125,
+   "originZ": -32736.0078125,
+   "width": 1024
+  },
+  "avg_soviet_range": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 22.346899032592773,
+   "minHeight": -3.578911781311035,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_soviet_range_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1966.1405029296875,
+   "minHeight": -100.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_soviet_suburban": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 19.813701629638672,
+   "minHeight": -11.941665649414062,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_soviet_suburban_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1966.1405029296875,
+   "minHeight": -100.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_soviet_suburban_snow": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 19.813701629638672,
+   "minHeight": -11.952163696289062,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_soviet_suburban_snow_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1966.1405029296875,
+   "minHeight": -100.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_stalingrad_factory": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 103.95701599121094,
+   "minHeight": -11.84943962097168,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_stalingrad_factory_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 249.3769989013672,
+   "minHeight": -12.728739738464355,
+   "originX": -32736.015625,
+   "originZ": -36832.015625,
+   "width": 1024
+  },
+  "avg_sweden": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 301.3300476074219,
+   "minHeight": -173.7455596923828,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_sweden_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 1366.4560546875,
+   "minHeight": -187.6179962158203,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_syria": {
+   "cellSize": 8.0,
+   "height": 1024,
+   "maxHeight": 616.1982421875,
+   "minHeight": 81.18223571777344,
+   "originX": -4094.0,
+   "originZ": -4094.0,
+   "width": 1024
+  },
+  "avg_syria_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 679.357421875,
+   "minHeight": 84.6722183227539,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_training_ground": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 416.0292663574219,
+   "minHeight": 129.93896484375,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_training_ground_lmesh": {
+   "cellSize": 31.984375,
+   "height": 256,
+   "maxHeight": 498.1091003417969,
+   "minHeight": 69.2456283569336,
+   "originX": -2032.0078125,
+   "originZ": -2032.0078125,
+   "width": 256
+  },
+  "avg_tunisia_desert": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 49.820281982421875,
+   "minHeight": -242.40292358398438,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avg_tunisia_desert_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 620.5181884765625,
+   "minHeight": -41.855098724365234,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avg_vietnam_hills": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 430.5625,
+   "minHeight": -375.4185791015625,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_vietnam_hills_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 2431.2216796875,
+   "minHeight": -379.4835205078125,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_vlaanderen": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 42.620765686035156,
+   "minHeight": -5.820034980773926,
+   "originX": 0.75,
+   "originZ": 0.75,
+   "width": 1024
+  },
+  "avg_vlaanderen_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 76.86274719238281,
+   "minHeight": -20.0,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_volokolamsk": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 83.14669799804688,
+   "minHeight": 46.950836181640625,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_volokolamsk_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 82.7936019897461,
+   "minHeight": 12.9660062789917,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "avg_western_europe": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 29.992660522460938,
+   "minHeight": -5.01983642578125,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avg_western_europe_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 954.8932495117188,
+   "minHeight": -6.668388843536377,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_africa_gulf": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 1494.5467529296875,
+   "minHeight": -300.0274658203125,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
+  },
+  "avn_africa_gulf_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1496.668212890625,
+   "minHeight": -300.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_aleutian_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1087.179931640625,
+   "minHeight": -200.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_alps_fjord": {
+   "cellSize": 8.0,
+   "height": 1024,
+   "maxHeight": 90.45307159423828,
+   "minHeight": -200.50450134277344,
+   "originX": 2.0,
+   "originZ": 2.0,
+   "width": 1024
+  },
+  "avn_alps_fjord_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 2499.996826171875,
+   "minHeight": -200.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_arabian_north_coast": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 50.57810974121094,
+   "minHeight": -200.50384521484375,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_arabian_north_coast_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 4032.0,
+   "minHeight": -200.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_bering_sea_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1398.115234375,
+   "minHeight": -217.50558471679688,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_blacksea_port": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 281.19134521484375,
+   "minHeight": -200.50738525390625,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_blacksea_port_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 792.19775390625,
+   "minHeight": -200.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_coral_islands": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 26.476543426513672,
+   "minHeight": -200.50347900390625,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avn_coral_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 256,
+   "maxHeight": 290.21917724609375,
+   "minHeight": -200.49925231933594,
+   "originX": -8160.015625,
+   "originZ": -8160.015625,
+   "width": 256
+  },
+  "avn_england_shore": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 218.43161010742188,
+   "minHeight": -200.50640869140625,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_england_shore_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 322.8529052734375,
+   "minHeight": -200.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_fiji": {
+   "cellSize": 8.0,
+   "height": 1024,
+   "maxHeight": 46.203094482421875,
+   "minHeight": -200.5037841796875,
+   "originX": -4094.0,
+   "originZ": -4094.0,
+   "width": 1024
+  },
+  "avn_fiji_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 644.8796997070312,
+   "minHeight": -200.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_finland_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 777.7549438476562,
+   "minHeight": -200.50006103515625,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_franz_josef_land_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1242.291015625,
+   "minHeight": -200.0000457763672,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_fuego_islands": {
+   "cellSize": 8.0,
+   "height": 1024,
+   "maxHeight": 435.49212646484375,
+   "minHeight": -200.50584411621094,
+   "originX": -4094.0,
+   "originZ": -4094.0,
+   "width": 1024
+  },
+  "avn_fuego_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 848.6171264648438,
+   "minHeight": -200.5001220703125,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_ice_port": {
+   "cellSize": 8.0,
+   "height": 1024,
+   "maxHeight": 111.84762573242188,
+   "minHeight": -200.50479125976562,
+   "originX": -4094.0,
+   "originZ": -4094.0,
+   "width": 1024
+  },
+  "avn_ice_port_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 2300.273193359375,
+   "minHeight": -200.50274658203125,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_ireland_bay": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 137.81832885742188,
+   "minHeight": -212.48191833496094,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_ireland_bay_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 2213.786865234375,
+   "minHeight": -212.4755096435547,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_japan": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 1270.5809326171875,
+   "minHeight": -287.41448974609375,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
+  },
+  "avn_japan_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1274.0308837890625,
+   "minHeight": -272.6601867675781,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_mediterranean_port": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 274.83392333984375,
+   "minHeight": -200.50729370117188,
+   "originX": -2047.0,
+   "originZ": -2047.0,
+   "width": 1024
+  },
+  "avn_mediterranean_port_lmesh": {
+   "cellSize": 63.96875190734863,
+   "height": 512,
+   "maxHeight": 854.9788208007812,
+   "minHeight": -304.5198974609375,
+   "originX": -16352.015624046326,
+   "originZ": -16352.015624046326,
+   "width": 512
+  },
+  "avn_north_sea": {
+   "cellSize": 8.0,
+   "height": 1024,
+   "maxHeight": 301.265625,
+   "minHeight": -478.5080261230469,
+   "originX": 2.0,
+   "originZ": -4094.0,
+   "width": 1024
+  },
+  "avn_north_sea_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1859.9619140625,
+   "minHeight": -478.4920654296875,
+   "originX": -12256.015625,
+   "originZ": -28640.015625,
+   "width": 1024
+  },
+  "avn_northwestern_islands": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 57.398414611816406,
+   "minHeight": -52.989501953125,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_northwestern_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 56.372520446777344,
+   "minHeight": -51.70188522338867,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_norway_islands": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 213.14059448242188,
+   "minHeight": -228.54974365234375,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_norway_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 925.8516845703125,
+   "minHeight": -242.45074462890625,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_peleliu": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 1199.9921875,
+   "minHeight": -300.00726318359375,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
+  },
+  "avn_peleliu_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1200.0,
+   "minHeight": -300.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_phang_nga_bay_islands": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 139.40621948242188,
+   "minHeight": -200.50523376464844,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "avn_phang_nga_bay_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 585.0,
+   "minHeight": -200.50001525878906,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_san_francisco_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 812.9312133789062,
+   "minHeight": -325.87835693359375,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_south_africa_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1024.20849609375,
+   "minHeight": -150.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_sunken_city_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 715.5645751953125,
+   "minHeight": -59.95737838745117,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_volcanic_island_lmesh": {
+   "cellSize": 63.96875,
+   "height": 256,
+   "maxHeight": 351.5033264160156,
+   "minHeight": -41.0,
+   "originX": -8160.015625,
+   "originZ": -8160.015625,
+   "width": 256
+  },
+  "berlin_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 200.62750244140625,
+   "minHeight": -8.000710487365723,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "britain_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 271.739990234375,
+   "minHeight": -84.177001953125,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "bulge_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 385.9210510253906,
+   "minHeight": -4.513241767883301,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "caribbean_islands_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 417.623779296875,
+   "minHeight": -45.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "dover_strait_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 271.72003173828125,
+   "minHeight": -227.20159912109375,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "firing_range": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 434.2577819824219,
+   "minHeight": 133.17311096191406,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "firing_range_lmesh": {
+   "cellSize": 31.984375,
+   "height": 256,
+   "maxHeight": 520.1367797851562,
+   "minHeight": 32.08946228027344,
+   "originX": -2032.0078125,
+   "originZ": -2032.0078125,
+   "width": 256
+  },
+  "guadalcanal_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1972.9267578125,
+   "minHeight": -478.5,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "guam_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 715.3778076171875,
+   "minHeight": -313.0,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "hangar_field_premium": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 107.73728942871094,
+   "minHeight": -18.033187866210938,
+   "originX": -1023.5,
+   "originZ": -1023.5,
+   "width": 1024
+  },
+  "hangar_field_winter": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 107.7377700805664,
+   "minHeight": -10.453482627868652,
+   "originX": -1023.5,
+   "originZ": -1023.5,
+   "width": 1024
+  },
+  "honolulu_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1667.391845703125,
+   "minHeight": -509.4237060546875,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "hurtgen_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 740.5530395507812,
+   "minHeight": -81.9269027709961,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "hvg_africa_large": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 205.74705505371094,
+   "minHeight": -48.1144905090332,
+   "originX": 0.75,
+   "originZ": 0.75,
+   "width": 1024
+  },
+  "hvg_al_massa": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 47.85191345214844,
+   "minHeight": -3.4968948364257812,
+   "originX": -1023.25,
+   "originZ": -1023.25,
+   "width": 1024
+  },
+  "hvg_granitograd": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 23.353612899780273,
+   "minHeight": -0.9784235954284668,
+   "originX": -1023.25,
+   "originZ": -1023.25,
+   "width": 1024
+  },
+  "hvg_training_ground": {
+   "cellSize": 1.0,
+   "height": 1024,
+   "maxHeight": 82.18405151367188,
+   "minHeight": 14.497230529785156,
+   "originX": -511.625,
+   "originZ": -511.625,
+   "width": 1024
+  },
+  "iwo_jima_lmesh": {
+   "cellSize": 63.96875,
+   "height": 512,
+   "maxHeight": 216.13816833496094,
+   "minHeight": -313.7886962890625,
+   "originX": -16352.015625,
+   "originZ": -16352.015625,
+   "width": 512
+  },
+  "khalkhin_gol_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1525.3370361328125,
+   "minHeight": -124.41043090820312,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "korea_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1700.33837890625,
+   "minHeight": -111.63573455810547,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "korsun_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 114.86495208740234,
+   "minHeight": -46.77473831176758,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "krymsk_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1180.0142822265625,
+   "minHeight": -96.52685546875,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "kursk_lmesh": {
+   "cellSize": 63.984375,
+   "height": 1024,
+   "maxHeight": 223.9232177734375,
+   "minHeight": -56.50276184082031,
+   "originX": -32736.0078125,
+   "originZ": -32736.0078125,
+   "width": 1024
+  },
+  "malta_lmesh": {
+   "cellSize": 39.98046875,
+   "height": 1024,
+   "maxHeight": 658.5303955078125,
+   "minHeight": -240.76097106933594,
+   "originX": -20460.009765625,
+   "originZ": -20460.009765625,
+   "width": 1024
+  },
+  "midway_lmesh": {
+   "cellSize": 63.96875,
+   "height": 256,
+   "maxHeight": 32.85888671875,
+   "minHeight": -704.9595947265625,
+   "originX": -8160.015625,
+   "originZ": -8160.015625,
+   "width": 256
+  },
+  "moscow_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 364.58367919921875,
+   "minHeight": -25.264747619628906,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "mozdok_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 4436.728515625,
+   "minHeight": -294.4725646972656,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "mozdok_winter_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 4437.44140625,
+   "minHeight": -309.2610168457031,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "norway_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 4834.76025390625,
+   "minHeight": -646.6148681640625,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "peleliu_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 174.97666931152344,
+   "minHeight": -63.4463005065918,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "port_moresby_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1296.4376220703125,
+   "minHeight": -138.06124877929688,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "ruhr_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 198.6475067138672,
+   "minHeight": -41.881248474121094,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "saipan_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 607.32421875,
+   "minHeight": -321.9010009765625,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "sicily_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 968.9241943359375,
+   "minHeight": -218.12489318847656,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "spain_lmesh": {
+   "cellSize": 127.96875,
+   "height": 1024,
+   "maxHeight": 1331.524169921875,
+   "minHeight": -229.02438354492188,
+   "originX": -65472.015625,
+   "originZ": -65472.015625,
+   "width": 1024
+  },
+  "stalingrad_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 249.47389221191406,
+   "minHeight": -38.156227111816406,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "stalingrad_w_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 249.33750915527344,
+   "minHeight": -10.416793823242188,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  },
+  "wake_island_lmesh": {
+   "cellSize": 31.984375,
+   "height": 256,
+   "maxHeight": 38.87282180786133,
+   "minHeight": -91.0,
+   "originX": -4080.0078125,
+   "originZ": -4080.0078125,
+   "width": 256
+  },
+  "zhengzhou_lmesh": {
+   "cellSize": 63.96875,
+   "height": 1024,
+   "maxHeight": 1203.7137451171875,
+   "minHeight": -146.73782348632812,
+   "originX": -32736.015625,
+   "originZ": -32736.015625,
+   "width": 1024
+  }
+ },
+ "version": 1
+}

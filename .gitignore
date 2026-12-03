@@ -1,69 +1,15 @@
-*~
-*.autosave
-*.a
-*.core
-*.moc
-*.o
-*.obj
-*.orig
-*.rej
-*.so.*
-*_pch.h.cpp
-*_resource.rc
-*.qm
-.#*
-*.*#
-core
-!core/
-tags
+build*/
+cmake-build-*/
+external/
+.idea
+discord_social_sdk
+dist/
+*.zip
 .DS_Store
-.directory
-*.debug
-Makefile*
-CMakeUserPresets.json
-*.prl
-moc_*.cpp
-ui_*.h
-qrc_*.cpp
-Thumbs.db
-*.res
-/.qmake.cache
-/.qmake.stash
 
-# qtcreator generated files
-*.txt.user*
-*.pro.user*
+cookies.txt
+cookie.txt
 
-# xemacs temporary files
-*.flc
-
-# Vim temporary files
-.*.swp
-
-# Visual Studio generated files
-*.ib_pdb_index
-*.idb
-*.ilk
-*.pdb
-*.sln
-*.suo
-*.vcproj
-*vcproj.*.*.user
-*.ncb
-*.sdf
-*.opensdf
-*.vcxproj
-*vcxproj.*
-
-# MinGW generated files
-*.Debug
-*.Release
-
-# Python byte code
-*.pyc
-
-.vs
-out
-src/version.h
-/.idea
-/discord-files
+__pycache__/
+sessions.txt
+tools/

@@ -21,6 +21,9 @@ nlohmann::json Preferences::ToJson() const {
         {"autoDownloadServerReplay", autoDownloadServerReplay},
         {"enableDiscordRichPresence", enableDiscordRichPresence},
         {"openedReplays", openedReplays},
+        {"alliedColor", alliedColor},
+        {"enemyColor", enemyColor},
+        {"trailThickness", trailThickness},
     };
 }
 
@@ -36,6 +39,9 @@ void Preferences::FromJson(const nlohmann::json &j) {
     read("autoDownloadServerReplay", autoDownloadServerReplay);
     read("enableDiscordRichPresence", enableDiscordRichPresence);
     read("openedReplays", openedReplays);
+    read("alliedColor", alliedColor);
+    read("enemyColor", enemyColor);
+    read("trailThickness", trailThickness);
 }
 
 void SavePreferences(const Preferences &prefs) {

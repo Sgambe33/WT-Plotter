@@ -1,6 +1,7 @@
 #ifndef PREFERENCES_H
 #define PREFERENCES_H
 
+#include <array>
 #include <string>
 #include <vector>
 
@@ -13,6 +14,9 @@ struct Preferences {
     bool autoDownloadServerReplay = false; // for battles from the last 30 days
     bool enableDiscordRichPresence = true;
     std::vector<std::string> openedReplays;
+    std::array<float, 4> alliedColor{0.0f, 0.0f, 1.0f, 1.0f}; // RGBA, the recorder's team
+    std::array<float, 4> enemyColor{1.0f, 0.0f, 0.0f, 1.0f};
+    float trailThickness = 1.8f; // px, ground units; aircraft trails are thinner
 
     [[nodiscard]] nlohmann::json ToJson() const;
     // Missing keys keep their current value.

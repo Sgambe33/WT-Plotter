@@ -21,6 +21,10 @@ namespace gui_replay {
     ImVec4 ResultColor(replay_db::Result r);
     replay_db::Result ResultFor(const replay_parser::Replay &r);
     ImVec4 TeamColor(const replay_parser::Replay &r, int pid);
+    // Team colors and trail width from the preferences
+    ImVec4 AlliedColor();
+    ImVec4 EnemyColor();
+    float TrailThickness(bool aircraft);
     bool KillSideIsAI(const replay_parser::Replay &r, const replay_parser::Kill &k, bool offender);
     std::string KillSideName(const replay_parser::Replay &r, const replay_parser::Kill &k, bool offender);
     // An AI unit takes the team opposite the other side of the kill
@@ -68,6 +72,28 @@ namespace gui_replay {
 
     bool TrackPositionAt(const replay_parser::Track &t, uint32_t timeMs, float &x, float &z, float &y);
 
+    // Ordnance: which kinds are drawn
+    struct OrdnanceFilter {
+        bool show = true;
+        bool rockets = true;
+        bool bombs = true;
+        bool other = false; // jettisoned stores
+        bool Shows(replay_parser::StoreKind kind) const;
+    };
+    constexpr uint32_t STORE_TRAIL_MS = 3000;
+    constexpr uint32_t STORE_IMPACT_MS = 1500; // impact flash after a store ends
+    uint16_t StoreGlyph(replay_parser::StoreKind kind); // wt_symbols character
+    // Position at timeMs, clamped to the store's recorded points
+    bool StorePositionAt(const replay_parser::Store &s, uint32_t timeMs, float &x, float &z, float &y);
+    ImVec4 StoreColor(const replay_parser::Replay &r, const replay_parser::Store &s);
+    // A wt_symbols character centred on a point, outlined for contrast
+    // rotation: radians, clockwise on screen
+    void DrawGlyph(ImDrawList *dl, ImVec2 center, uint16_t glyph, ImU32 color, float scale, float rotation = 0.0f);
+    // A store's glyph turned to point from `from` to `to` (screen positions); unturned if they coincide
+    void DrawStoreGlyph(ImDrawList *dl, replay_parser::StoreKind kind, ImVec2 from, ImVec2 to, ImU32 color);
+    // Weapon, kind and owner of a store; altitude when it is >= 0
+    void StoreTooltip(const replay_parser::Replay &r, const replay_parser::Store &s, float altitude = -1.0f);
+
     struct PlaybackOptions {
         int trailSeconds = 60;      // -1 full tracks, 0 none
         bool aircraft = true;
@@ -75,7 +101,8 @@ namespace gui_replay {
         bool zones = true;
         bool names = false;
         float exaggeration = 1.0f; // 3D only
-        bool followRecorder = false; // 3D only
+        int followPid = -1; // 3D only: the player the camera follows, -1 = free camera
+        OrdnanceFilter ordnance;
     };
 
     void DrawPlayback3D(const replay_parser::Replay &r, int replayId, const PlaybackMaps &maps, uint32_t now,

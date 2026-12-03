@@ -206,7 +206,7 @@ void DrawPreferencesDialog() {
     }
 
     ImGui::SetNextWindowPos(ImVec2(350, 200), ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowSize(ImVec2(600, 350), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSize(ImVec2(600, 460), ImGuiCond_FirstUseEver);
 
     if (ImGui::Begin(tr("Preferences###Preferences"), &g_AppState.showPreferencesDialog)) {
         // Edits go to a copy, applied on OK/Apply
@@ -291,6 +291,21 @@ void DrawPreferencesDialog() {
 
         ImGui::Checkbox(tr("Enable Discord Rich Presence"), &tempPrefs.enableDiscordRichPresence);
         ImGui::TextDisabled(tr("Shows your vehicle and map on your Discord profile while you play (applies on restart)."));
+
+        ImGui::Spacing();
+        ImGui::Text(tr("Playback"));
+        ImGui::Separator();
+        constexpr ImGuiColorEditFlags colorFlags = ImGuiColorEditFlags_NoInputs | ImGuiColorEditFlags_NoAlpha;
+        ImGui::ColorEdit3(tr("Allied team"), tempPrefs.alliedColor.data(), colorFlags);
+        ImGui::SameLine(0, 24);
+        ImGui::ColorEdit3(tr("Enemy team"), tempPrefs.enemyColor.data(), colorFlags);
+        ImGui::SameLine(0, 24);
+        if (ImGui::SmallButton(tr("Default colors"))) {
+            tempPrefs.alliedColor = Preferences{}.alliedColor;
+            tempPrefs.enemyColor = Preferences{}.enemyColor;
+        }
+        ImGui::SetNextItemWidth(200);
+        ImGui::SliderFloat(tr("Trail thickness"), &tempPrefs.trailThickness, 0.5f, 6.0f, "%.1f px");
 
         ImGui::Separator();
         ImGui::Spacing();

@@ -235,7 +235,63 @@ namespace replay_db {
 
         int64_t Quantize(float metres) { return std::llround(static_cast<double>(metres) * TRACK_UNITS_PER_METRE); }
 
-        std::string EncodeTracks(const std::vector<replay_parser::Track> &tracks) {
+        void EncodePoints(std::string &out, const std::vector<replay_parser::TrackPoint> &points) {
+            PutVarint(out, points.size());
+            uint32_t time = 0;
+            int64_t x = 0, z = 0, y = 0;
+            for (const auto &p: points) {
+                const int64_t qx = Quantize(p.x), qz = Quantize(p.z), qy = Quantize(p.y);
+                PutVarint(out, p.timeMs - time);
+                PutZigzag(out, qx - x);
+                PutZigzag(out, qz - z);
+                PutZigzag(out, qy - y);
+                time = p.timeMs;
+                x = qx;
+                z = qz;
+                y = qy;
+            }
+        }
+
+        bool DecodePoints(std::string_view &in, std::vector<replay_parser::TrackPoint> &points) {
+            uint64_t count = 0;
+            if (!TakeVarint(in, count) || count > in.size()) { // every point takes >= 4 bytes
+                return false;
+            }
+            points.resize(static_cast<size_t>(count));
+            uint64_t time = 0;
+            int64_t x = 0, z = 0, y = 0;
+            for (auto &p: points) {
+                uint64_t dt = 0;
+                int64_t dx = 0, dz = 0, dy = 0;
+                if (!TakeVarint(in, dt) || !TakeZigzag(in, dx) || !TakeZigzag(in, dz) || !TakeZigzag(in, dy)) {
+                    return false;
+                }
+                time += dt;
+                x += dx;
+                z += dz;
+                y += dy;
+                p.timeMs = static_cast<uint32_t>(time);
+                p.x = static_cast<float>(x) / TRACK_UNITS_PER_METRE;
+                p.z = static_cast<float>(z) / TRACK_UNITS_PER_METRE;
+                p.y = static_cast<float>(y) / TRACK_UNITS_PER_METRE;
+            }
+            return true;
+        }
+
+        bool TakeString(std::string_view &in, std::string &out) {
+            uint64_t len = 0;
+            if (!TakeVarint(in, len) || in.size() < len) {
+                return false;
+            }
+            out.assign(in.data(), static_cast<size_t>(len));
+            in.remove_prefix(static_cast<size_t>(len));
+            return true;
+        }
+
+        // Then the stores: varint count, per store zigzag pid, u8 kind, varint launchMs, varint endMs,
+        // varint weapon length + weapon, and its points as above.
+        std::string EncodeTracks(const std::vector<replay_parser::Track> &tracks,
+                                 const std::vector<replay_parser::Store> &stores) {
             std::string out;
             PutVarint(out, tracks.size());
             for (const auto &t: tracks) {
@@ -246,25 +302,23 @@ namespace replay_db {
                 PutVarint(out, t.deathMs == replay_parser::Spawn::NOT_KILLED ? 0 : uint64_t(t.deathMs) + 1);
                 PutVarint(out, t.vehicle.size());
                 out += t.vehicle;
-                PutVarint(out, t.points.size());
-                uint32_t time = 0;
-                int64_t x = 0, z = 0, y = 0;
-                for (const auto &p: t.points) {
-                    const int64_t qx = Quantize(p.x), qz = Quantize(p.z), qy = Quantize(p.y);
-                    PutVarint(out, p.timeMs - time);
-                    PutZigzag(out, qx - x);
-                    PutZigzag(out, qz - z);
-                    PutZigzag(out, qy - y);
-                    time = p.timeMs;
-                    x = qx;
-                    z = qz;
-                    y = qy;
-                }
+                EncodePoints(out, t.points);
+            }
+            PutVarint(out, stores.size());
+            for (const auto &s: stores) {
+                PutZigzag(out, s.pid);
+                out.push_back(static_cast<char>(s.kind));
+                PutVarint(out, s.launchMs);
+                PutVarint(out, s.endMs);
+                PutVarint(out, s.weapon.size());
+                out += s.weapon;
+                EncodePoints(out, s.points);
             }
             return Compress(out);
         }
 
-        bool DecodeTracks(std::string_view blob, std::vector<replay_parser::Track> &tracks) {
+        bool DecodeTracks(std::string_view blob, std::vector<replay_parser::Track> &tracks,
+                          std::vector<replay_parser::Store> &stores) {
             std::string raw;
             if (!Decompress(blob, raw)) {
                 return false;
@@ -278,47 +332,42 @@ namespace replay_db {
             for (uint64_t i = 0; i < count; ++i) {
                 replay_parser::Track t;
                 int64_t pid = 0;
-                uint64_t spawn = 0, death = 0, len = 0, points = 0;
+                uint64_t spawn = 0, death = 0, icon = 0;
                 if (!TakeZigzag(in, pid) || in.empty()) {
                     return false;
                 }
                 t.pid = static_cast<int>(pid);
                 t.aircraft = in.front() != 0;
                 in.remove_prefix(1);
-                uint64_t icon = 0;
-                if (!TakeVarint(in, icon)) {
+                if (!TakeVarint(in, icon) || !TakeVarint(in, spawn) || !TakeVarint(in, death) || !TakeString(in, t.vehicle) ||
+                    !DecodePoints(in, t.points)) {
                     return false;
                 }
                 t.icon = static_cast<uint16_t>(icon);
-                if (!TakeVarint(in, spawn) || !TakeVarint(in, death) || !TakeVarint(in, len) || in.size() < len) {
-                    return false;
-                }
                 t.spawnMs = static_cast<uint32_t>(spawn);
                 t.deathMs = death == 0 ? replay_parser::Spawn::NOT_KILLED : static_cast<uint32_t>(death - 1);
-                t.vehicle.assign(in.data(), static_cast<size_t>(len));
-                in.remove_prefix(static_cast<size_t>(len));
-                if (!TakeVarint(in, points) || points > in.size()) {
+                tracks.push_back(std::move(t));
+            }
+            if (!TakeVarint(in, count)) {
+                return false;
+            }
+            stores.reserve(static_cast<size_t>(std::min<uint64_t>(count, 65536)));
+            for (uint64_t i = 0; i < count; ++i) {
+                replay_parser::Store s;
+                int64_t pid = 0;
+                uint64_t launch = 0, end = 0;
+                if (!TakeZigzag(in, pid) || in.empty()) {
                     return false;
                 }
-                t.points.resize(static_cast<size_t>(points));
-                uint64_t time = 0;
-                int64_t x = 0, z = 0, y = 0;
-                for (auto &p: t.points) {
-                    uint64_t dt = 0;
-                    int64_t dx = 0, dz = 0, dy = 0;
-                    if (!TakeVarint(in, dt) || !TakeZigzag(in, dx) || !TakeZigzag(in, dz) || !TakeZigzag(in, dy)) {
-                        return false;
-                    }
-                    time += dt;
-                    x += dx;
-                    z += dz;
-                    y += dy;
-                    p.timeMs = static_cast<uint32_t>(time);
-                    p.x = static_cast<float>(x) / TRACK_UNITS_PER_METRE;
-                    p.z = static_cast<float>(z) / TRACK_UNITS_PER_METRE;
-                    p.y = static_cast<float>(y) / TRACK_UNITS_PER_METRE;
+                s.pid = static_cast<int>(pid);
+                s.kind = static_cast<replay_parser::StoreKind>(static_cast<uint8_t>(in.front()));
+                in.remove_prefix(1);
+                if (!TakeVarint(in, launch) || !TakeVarint(in, end) || !TakeString(in, s.weapon) || !DecodePoints(in, s.points)) {
+                    return false;
                 }
-                tracks.push_back(std::move(t));
+                s.launchMs = static_cast<uint32_t>(launch);
+                s.endMs = static_cast<uint32_t>(end);
+                stores.push_back(std::move(s));
             }
             return true;
         }
@@ -394,7 +443,7 @@ namespace replay_db {
         std::string dataBlob, tracksBlob;
         if (data) {
             dataBlob = Compress(json(*data).dump());
-            tracksBlob = EncodeTracks(data->tracks);
+            tracksBlob = EncodeTracks(data->tracks, data->stores);
         }
         std::lock_guard lock(g_mutex);
         if (!g_db) {
@@ -466,7 +515,7 @@ namespace replay_db {
                 throw std::runtime_error("bad data blob");
             }
             auto r = std::make_shared<replay_parser::Replay>(json::parse(text).get<replay_parser::Replay>());
-            if (!tracksBlob.empty() && !DecodeTracks(tracksBlob, r->tracks)) {
+            if (!tracksBlob.empty() && !DecodeTracks(tracksBlob, r->tracks, r->stores)) {
                 throw std::runtime_error("bad tracks blob");
             }
             return r;

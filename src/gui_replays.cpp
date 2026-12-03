@@ -116,6 +116,21 @@ Result ResultFor(const Replay &r) {
     return r.winningTeam == rec->team ? Result::Victory : Result::Defeat;
 }
 
+ImVec4 AlliedColor() {
+    const auto &c = g_AppState.prefs.alliedColor;
+    return ImVec4(c[0], c[1], c[2], c[3]);
+}
+
+ImVec4 EnemyColor() {
+    const auto &c = g_AppState.prefs.enemyColor;
+    return ImVec4(c[0], c[1], c[2], c[3]);
+}
+
+float TrailThickness(bool aircraft) {
+    const float t = std::clamp(g_AppState.prefs.trailThickness, 0.5f, 8.0f);
+    return aircraft ? std::max(0.5f, t * 0.55f) : t;
+}
+
 ImVec4 TeamColor(const Replay &r, int pid) {
     const Player *recorder = r.findPlayer(r.recorderPid);
     const Player *p = r.findPlayer(pid);
@@ -124,7 +139,7 @@ ImVec4 TeamColor(const Replay &r, int pid) {
     }
     // No recorder: team 1 blue, team 2 red
     const int own = recorder ? recorder->team : 1;
-    return p->team == own ? Constants::COLOR_ALLIES : Constants::COLOR_AXIS;
+    return p->team == own ? AlliedColor() : EnemyColor();
 }
 
 bool KillSideIsAI(const Replay &r, const replay_parser::Kill &k, bool offender) {
@@ -151,7 +166,7 @@ ImVec4 KillSideColor(const Replay &r, const replay_parser::Kill &k, bool offende
     }
     const Player *recorder = r.findPlayer(r.recorderPid);
     const int own = recorder ? recorder->team : 1;
-    return 3 - other->team == own ? Constants::COLOR_ALLIES : Constants::COLOR_AXIS;
+    return 3 - other->team == own ? AlliedColor() : EnemyColor();
 }
 
 int PidByName(const Replay &r, const std::string &name) {

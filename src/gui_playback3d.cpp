@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "i18n.h"
@@ -229,10 +230,24 @@ void ResetCamera() {
     g_view.camera.pitch = 0.75f;
 }
 
+// Levels whose heightmap was extracted under the name of the level that replaced them in the game files
+constexpr std::pair<const char *, const char *> HEIGHTMAP_ALIASES[] = {
+    {"arcade_phiphi_crater", "arcade_phiphi_crater_rocks"},
+    {"avg_lazzaro_italy", "avg_lazzaro_italy_new_city"},
+    {"avg_maginot", "avg_maginot_rework"},
+};
+
 // Air maps use the coarser land-mesh heightmap (<level>_lmesh), which covers the whole level;
 // ground maps the finer one.
 std::shared_ptr<const terrain::Heightmap> HeightmapFor(const std::string &level, bool tankMap) {
-    const std::string first = tankMap ? level : level + "_lmesh", second = tankMap ? level + "_lmesh" : level;
+    std::string name = level;
+    for (const auto &[from, to]: HEIGHTMAP_ALIASES) {
+        if (level == from) {
+            name = to;
+            break;
+        }
+    }
+    const std::string first = tankMap ? name : name + "_lmesh", second = tankMap ? name + "_lmesh" : name;
     if (auto heightmap = terrain::Load(first)) {
         return heightmap;
     }
@@ -544,10 +559,10 @@ void DrawPlayback3D(const Replay &r, int replayId, const PlaybackMaps &maps, uin
     }
 
     Camera &cam = g_view.camera;
-    if (opt.followRecorder) {
+    if (opt.followPid >= 0) {
         for (const auto &t: r.tracks) {
             float x, z, y;
-            if (t.pid == r.recorderPid && TrackPositionAt(t, now, x, z, y)) {
+            if (t.pid == opt.followPid && TrackPositionAt(t, now, x, z, y)) {
                 const Vec3 p = Place(t.aircraft, x, z, y);
                 cam.target = cam.target + (p - cam.target) * 0.15f;
                 break;
@@ -631,7 +646,7 @@ void DrawPlayback3D(const Replay &r, int replayId, const PlaybackMaps &maps, uin
         line.clear();
         const auto flush = [&] {
             if (line.size() >= 2) {
-                dl->AddPolyline(line.data(), static_cast<int>(line.size()), color, ImDrawFlags_None, t.aircraft ? 1.2f : 2.0f);
+                dl->AddPolyline(line.data(), static_cast<int>(line.size()), color, ImDrawFlags_None, TrailThickness(t.aircraft) * 1.1f);
             }
             line.clear();
         };
@@ -662,6 +677,87 @@ void DrawPlayback3D(const Replay &r, int replayId, const PlaybackMaps &maps, uin
             const ImU32 c = WithAlpha((k.victimPid == r.recorderPid ? UnitColor(r, k.victimPid) : KillSideColor(r, k, false)), recent ? 1.0f : 0.7f);
             dl->AddLine(ImVec2(s.x - sz, s.y - sz), ImVec2(s.x + sz, s.y + sz), c, recent ? 2.5f : 1.5f);
             dl->AddLine(ImVec2(s.x - sz, s.y + sz), ImVec2(s.x + sz, s.y - sz), c, recent ? 2.5f : 1.5f);
+        }
+    }
+
+    // Ordnance: stores stop where they reach the drawn ground (rebuilt arcs can run on below it)
+    const replay_parser::Store *hoveredStore = nullptr;
+    float hoveredStoreDist = 10.0f, hoveredStoreAltitude = 0.0f;
+    for (const auto &st: r.stores) {
+        if (!opt.ordnance.Shows(st.kind) || now < st.launchMs || now > st.endMs + STORE_IMPACT_MS) {
+            continue;
+        }
+        const ImU32 color = WithAlpha(StoreColor(r, st), 1.0f);
+        const auto place = [](const replay_parser::TrackPoint &p, bool &underground) {
+            const float ground = MeshHeight(p.x, p.z);
+            underground = Scaled(p.y) < ground - 1.0f;
+            return Vec3{p.x, std::max(Scaled(p.y), ground), p.z};
+        };
+        std::vector<ImVec2> trail;
+        Vec3 last{};
+        bool any = false, landed = false;
+        const uint32_t from = now > st.launchMs + STORE_TRAIL_MS ? now - STORE_TRAIL_MS : st.launchMs;
+        for (const auto &p: st.points) {
+            if (p.timeMs > std::min(now, st.endMs)) {
+                break;
+            }
+            bool underground = false;
+            const Vec3 v = place(p, underground);
+            if (underground) {
+                landed = true;
+                last = v;
+                any = true;
+                break;
+            }
+            last = v;
+            any = true;
+            if (p.timeMs >= from && cam.Project(v, s, depth)) {
+                AppendTrailPoint(trail, s);
+            }
+        }
+        if (!any) {
+            continue;
+        }
+        float x, z, y;
+        const bool flying = !landed && now <= st.endMs && StorePositionAt(st, now, x, z, y);
+        if (flying) {
+            bool underground = false;
+            last = place({now, x, z, y}, underground);
+        }
+        if (!cam.Project(last, s, depth)) {
+            continue;
+        }
+        if (flying) {
+            trail.push_back(s);
+            if (trail.size() >= 2) {
+                dl->AddPolyline(trail.data(), static_cast<int>(trail.size()), WithAlpha(StoreColor(r, st), 0.6f),
+                                ImDrawFlags_None, 1.0f);
+            }
+            // heading: from a moment before to a moment after, on screen
+            float ax, az, ay, bx, bz, by;
+            StorePositionAt(st, now > st.launchMs + 150 ? now - 150 : st.launchMs, ax, az, ay);
+            StorePositionAt(st, std::min(now + 150, st.endMs), bx, bz, by);
+            bool ignored = false;
+            ImVec2 sa, sb;
+            float da, db;
+            if (cam.Project(place({now, ax, az, ay}, ignored), sa, da) && cam.Project(place({now, bx, bz, by}, ignored), sb, db)) {
+                DrawStoreGlyph(dl, st.kind, ImVec2(s.x - (sb.x - sa.x), s.y - (sb.y - sa.y)), s, color);
+            } else {
+                DrawGlyph(dl, s, StoreGlyph(st.kind), color, 1.0f);
+            }
+            if (hovered) {
+                const ImVec2 m = ImGui::GetIO().MousePos;
+                const float d = std::hypot(m.x - s.x, m.y - s.y);
+                if (d < hoveredStoreDist) {
+                    hoveredStoreDist = d;
+                    hoveredStore = &st;
+                    hoveredStoreAltitude = y;
+                }
+            }
+        } else {
+            const uint32_t end = landed ? now : st.endMs;
+            const float f = std::clamp(float(now - std::min(now, end)) / float(STORE_IMPACT_MS), 0.0f, 1.0f);
+            dl->AddCircleFilled(s, 4.0f + 10.0f * f, IM_COL32(255, 150, 40, int(200 * (1.0f - f))));
         }
     }
 
@@ -731,7 +827,9 @@ void DrawPlayback3D(const Replay &r, int replayId, const PlaybackMaps &maps, uin
     DrawTicketOverlay(dl, r, now, pos, ImVec2(pos.x + size.x, pos.y + size.y));
     dl->PopClipRect();
 
-    if (hoveredTrack) {
+    if (hoveredStore && (!hoveredTrack || hoveredStoreDist < hoveredDist)) {
+        StoreTooltip(r, *hoveredStore, std::max(0.0f, hoveredStoreAltitude));
+    } else if (hoveredTrack) {
         const auto *p = r.findPlayer(hoveredTrack->pid);
         float x, z, y;
         TrackPositionAt(*hoveredTrack, now, x, z, y);

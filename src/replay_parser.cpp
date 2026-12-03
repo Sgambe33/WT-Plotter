@@ -28,6 +28,12 @@
 #include "Unit.h"
 // Empty drawObject() definitions the parser leaves to the host app; include in one translation unit only
 #include "mpi/codegen/mpiUiStubs.h"
+#include "ecs/componentTypesDefs.h"
+
+// Defined in the parser (replay/events/RocketryES.cpp.inl)
+std::vector<Rocket *> collect_all_rockets(ParserState &state);
+std::vector<Bomb *> collect_all_bombs(ParserState &state);
+std::vector<Jettisoned *> collect_all_jettisoned(ParserState &state);
 
 namespace replay_parser {
     namespace {
@@ -612,6 +618,49 @@ namespace replay_parser {
                 out.players.push_back(std::move(p));
             }
 
+            {
+                constexpr uint32_t STORE_STEP_MS = 100;
+                const auto addStores = [&out](const auto &list, StoreKind kind) {
+                    for (const auto *s: list) {
+                        if (!s) {
+                            continue;
+                        }
+                        const auto &recorded = s->positions.history();
+                        const auto &history = recorded.empty() ? s->ballistic_positions.history() : recorded;
+                        if (history.empty()) {
+                            continue;
+                        }
+                        Store store;
+                        store.kind = kind;
+                        store.pid = s->owned_by ? s->owned_by->owner_pid : -1;
+                        if (s->weapon_obj) {
+                            store.weapon = s->weapon_obj->weapon_name;
+                        }
+                        for (size_t i = 0; i < history.size(); ++i) {
+                            const auto &st = history[i];
+                            const Point3 &loc = st.data.location;
+                            if (loc.x == 0.f && loc.z == 0.f) {
+                                continue;
+                            }
+                            const bool last = i + 1 == history.size();
+                            if (!store.points.empty() && !last && st.time_ms - store.points.back().timeMs < STORE_STEP_MS) {
+                                continue;
+                            }
+                            store.points.push_back({st.time_ms, loc.x, loc.z, loc.y});
+                        }
+                        if (store.points.empty()) {
+                            continue;
+                        }
+                        store.launchMs = s->created_at_ms != 0xFFFFFFFF ? s->created_at_ms : store.points.front().timeMs;
+                        store.endMs = s->destroyed_at_ms != 0xFFFFFFFF ? s->destroyed_at_ms : store.points.back().timeMs;
+                        out.stores.push_back(std::move(store));
+                    }
+                };
+                addStores(collect_all_rockets(state), StoreKind::Rocket);
+                addStores(collect_all_bombs(state), StoreKind::Bomb);
+                addStores(collect_all_jettisoned(state), StoreKind::Other);
+            }
+
             const auto playerByUnit = [&out](const unit::Unit *u) -> Player * {
                 if (!u || u->owner_pid < 0) {
                     return nullptr;
@@ -1188,6 +1237,16 @@ namespace replay_parser {
                 }
             }
             return text;
+        });
+    }
+
+    std::string WeaponName(const std::string &weapon) {
+        if (weapon.empty()) {
+            return {};
+        }
+        return Cached("w|" + weapon, [&] {
+            const std::string text = Lookup("weapons/" + weapon);
+            return text.empty() ? weapon : text;
         });
     }
 

@@ -10,7 +10,7 @@
 
 namespace replay_parser {
     /// Bump when parsing output changes, so cached results get re-parsed.
-    constexpr int PARSER_OUTPUT_VERSION = 21;
+    constexpr int PARSER_OUTPUT_VERSION = 24;
 
     struct Spawn {
         std::string vehicle;
@@ -119,6 +119,18 @@ namespace replay_parser {
         std::vector<TrackPoint> points;
     };
 
+    // Ordnance in flight: the server's track for guided stores, the parser's rebuilt arc for unguided ones
+    enum class StoreKind : uint8_t { Rocket, Bomb, Other };
+
+    struct Store {
+        int pid = -1; // owner's slot, -1 if unknown
+        StoreKind kind = StoreKind::Other;
+        std::string weapon;
+        uint32_t launchMs = 0;
+        uint32_t endMs = 0;
+        std::vector<TrackPoint> points;
+    };
+
     struct Airfield {
         int team = 0;
         float x = 0.f, z = 0.f;
@@ -203,6 +215,7 @@ namespace replay_parser {
         std::vector<CaptureZone> zones;
         std::vector<Airfield> airfields;
         std::vector<Track> tracks;
+        std::vector<Store> stores; // stored with the tracks in the cache
 
         const Player *findPlayer(int pid) const;
     };
@@ -228,6 +241,8 @@ namespace replay_parser {
     std::string ModeName(const std::string &locationName, const std::string &missionName);
     std::string ModeName(const Replay &r);
     std::string AwardName(const std::string &award, uint32_t stage);
+    // "us_aim9b_sidewinder" -> "AIM-9B Sidewinder"; the id if it has no name, "" for ""
+    std::string WeaponName(const std::string &weapon);
 
     // Adds the recorder's chat and crew lineups to a server replay (pids match within a session).
     void MergeLocal(Replay &server, const Replay &local);

@@ -21,6 +21,7 @@
 #include "replay_manager.h"
 
 using namespace gui_replay;
+using replay_parser::Player;
 using replay_parser::Replay;
 using replay_parser::Track;
 
@@ -40,6 +41,7 @@ bool g_showAircraft = true;
 bool g_showKills = true;
 bool g_showZones = true;
 bool g_showNames = false;
+OrdnanceFilter g_ordnance;
 
 bool g_logKills = true;
 bool g_logChat = true;
@@ -54,7 +56,7 @@ std::string g_exportMessage;
 
 bool g_mode3d = false;
 float g_heightExaggeration = 1.5f;
-bool g_followRecorder = false;
+int g_followPid = -1; // 3D camera follows this player, -1 = free
 
 bool PositionAt(const Track &t, uint32_t timeMs, float &x, float &z) {
     float y;
@@ -81,7 +83,7 @@ ImVec4 TeamSideColor(const Replay &r, int team) {
     }
     const auto *recorder = r.findPlayer(r.recorderPid);
     const int own = recorder ? recorder->team : 1;
-    return team == own ? Constants::COLOR_ALLIES : Constants::COLOR_AXIS;
+    return team == own ? AlliedColor() : EnemyColor();
 }
 
 const char *TeamSideName(const Replay &r, int team) {
@@ -126,34 +128,123 @@ void DrawTicketOverlay(ImDrawList *dl, const Replay &r, uint32_t now, ImVec2 are
     dl->AddRectFilled(ImVec2(origin.x, barY), ImVec2(mid - 4, barY + barH), IM_COL32(255, 255, 255, 25));
     dl->AddRectFilled(ImVec2(mid + 4, barY), ImVec2(origin.x + width, barY + barH), IM_COL32(255, 255, 255, 25));
     dl->AddRectFilled(ImVec2(mid - 4 - ownLen, barY), ImVec2(mid - 4, barY + barH),
-                      ImGui::ColorConvertFloat4ToU32(Constants::COLOR_ALLIES));
+                      ImGui::ColorConvertFloat4ToU32(AlliedColor()));
     dl->AddRectFilled(ImVec2(mid + 4, barY), ImVec2(mid + 4 + enemyLen, barY + barH),
-                      ImGui::ColorConvertFloat4ToU32(Constants::COLOR_AXIS));
+                      ImGui::ColorConvertFloat4ToU32(EnemyColor()));
 
     char ownText[96], enemyText[96];
     std::snprintf(ownText, sizeof(ownText), "%s  %d", TeamSideName(r, own), ownTickets);
     std::snprintf(enemyText, sizeof(enemyText), "%d  %s", enemyTickets, TeamSideName(r, own == 1 ? 2 : 1));
-    dl->AddText(ImVec2(origin.x, origin.y), ImGui::ColorConvertFloat4ToU32(Constants::COLOR_ALLIES), ownText);
+    dl->AddText(ImVec2(origin.x, origin.y), ImGui::ColorConvertFloat4ToU32(AlliedColor()), ownText);
     const float enemyW = ImGui::CalcTextSize(enemyText).x;
-    dl->AddText(ImVec2(origin.x + width - enemyW, origin.y), ImGui::ColorConvertFloat4ToU32(Constants::COLOR_AXIS),
+    dl->AddText(ImVec2(origin.x + width - enemyW, origin.y), ImGui::ColorConvertFloat4ToU32(EnemyColor()),
                 enemyText);
+}
+
+void DrawGlyph(ImDrawList *dl, ImVec2 c, uint16_t glyph, ImU32 color, float scale, float rotation) {
+    // wt_symbols characters are in the 0x2000-0x25FF range: three bytes of UTF-8
+    const char text[4] = {static_cast<char>(0xE0 | (glyph >> 12)), static_cast<char>(0x80 | ((glyph >> 6) & 0x3F)),
+                          static_cast<char>(0x80 | (glyph & 0x3F)), 0};
+    ImFont *font = ImGui::GetFont();
+    const float size = ImGui::GetFontSize() * scale;
+    const ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.0f, text);
+    const ImVec2 pos(c.x - extent.x * 0.5f, c.y - extent.y * 0.5f);
+    const ImU32 outline = IM_COL32(0, 0, 0, 220);
+    const int first = dl->VtxBuffer.Size;
+    for (const ImVec2 offset: {ImVec2(-1, 0), ImVec2(1, 0), ImVec2(0, -1), ImVec2(0, 1), ImVec2(-1, -1), ImVec2(1, 1)}) {
+        dl->AddText(font, size, ImVec2(pos.x + offset.x, pos.y + offset.y), outline, text);
+    }
+    dl->AddText(font, size, pos, color, text);
+    if (rotation != 0.0f) {
+        const float cs = std::cos(rotation), sn = std::sin(rotation);
+        for (int i = first; i < dl->VtxBuffer.Size; ++i) {
+            ImVec2 &p = dl->VtxBuffer[i].pos;
+            const float dx = p.x - c.x, dy = p.y - c.y;
+            p = ImVec2(c.x + dx * cs - dy * sn, c.y + dx * sn + dy * cs);
+        }
+    }
+}
+
+void StoreTooltip(const Replay &r, const replay_parser::Store &s, float altitude) {
+    using Kind = replay_parser::StoreKind;
+    const char *kind = s.kind == Kind::Rocket ? tr("Rocket or missile")
+                     : s.kind == Kind::Bomb ? tr("Bomb")
+                     : tr("Jettisoned store");
+    const Player *owner = r.findPlayer(s.pid);
+    std::string text = replay_parser::WeaponName(s.weapon);
+    text += text.empty() ? kind : std::string("\n") + kind;
+    text += std::string("\n") + (owner ? owner->name : tr("AI"));
+    if (altitude >= 0.0f) {
+        char buf[32];
+        std::snprintf(buf, sizeof(buf), tr("%.0f m ASL"), altitude);
+        text += std::string("\n") + buf;
+    }
+    ImGui::SetTooltip("%s", text.c_str());
+}
+
+void DrawStoreGlyph(ImDrawList *dl, replay_parser::StoreKind kind, ImVec2 from, ImVec2 to, ImU32 color) {
+    using Kind = replay_parser::StoreKind;
+    // Direction each glyph points in the font (screen angle, y down)
+    constexpr float PI = 3.14159265f;
+    const float drawn = kind == Kind::Rocket ? -PI / 4 : kind == Kind::Bomb ? PI / 4 : -PI / 2;
+    const float dx = to.x - from.x, dy = to.y - from.y;
+    const float rotation = dx * dx + dy * dy < 0.25f ? 0.0f : std::atan2(dy, dx) - drawn;
+    DrawGlyph(dl, to, StoreGlyph(kind), color, 1.0f, rotation);
+}
+
+bool OrdnanceFilter::Shows(replay_parser::StoreKind kind) const {
+    using Kind = replay_parser::StoreKind;
+    switch (kind) {
+        case Kind::Rocket: return show && rockets;
+        case Kind::Bomb: return show && bombs;
+        default: return show && other;
+    }
+}
+
+uint16_t StoreGlyph(replay_parser::StoreKind kind) {
+    using Kind = replay_parser::StoreKind;
+    switch (kind) {
+        case Kind::Rocket: return 0x25A3;
+        case Kind::Bomb: return 0x25A2;
+        default: return 0x2514;
+    }
+}
+
+bool StorePositionAt(const replay_parser::Store &s, uint32_t timeMs, float &x, float &z, float &y) {
+    const auto &pts = s.points;
+    if (pts.empty()) {
+        return false;
+    }
+    if (timeMs <= pts.front().timeMs) {
+        x = pts.front().x;
+        z = pts.front().z;
+        y = pts.front().y;
+        return true;
+    }
+    auto it = std::upper_bound(pts.begin(), pts.end(), timeMs,
+                               [](uint32_t v, const replay_parser::TrackPoint &p) { return v < p.timeMs; });
+    if (it == pts.end()) {
+        x = pts.back().x;
+        z = pts.back().z;
+        y = pts.back().y;
+        return true;
+    }
+    const auto &b = *it;
+    const auto &a = *(it - 1);
+    const float f = b.timeMs == a.timeMs ? 0.0f : float(timeMs - a.timeMs) / float(b.timeMs - a.timeMs);
+    x = a.x + (b.x - a.x) * f;
+    z = a.z + (b.z - a.z) * f;
+    y = a.y + (b.y - a.y) * f;
+    return true;
+}
+
+ImVec4 StoreColor(const Replay &r, const replay_parser::Store &s) {
+    return s.pid < 0 || !r.findPlayer(s.pid) ? ImVec4(0.85f, 0.85f, 0.85f, 1.0f) : UnitColor(r, s.pid);
 }
 
 void DrawUnitMarker(ImDrawList *dl, ImVec2 c, const Track &track, ImU32 color, bool highlight) {
     if (track.icon != 0) {
-        // The icons are in the 0x2400-0x25FF range: three bytes of UTF-8
-        const uint16_t icon = track.icon;
-        const char text[4] = {static_cast<char>(0xE0 | (icon >> 12)), static_cast<char>(0x80 | ((icon >> 6) & 0x3F)),
-                              static_cast<char>(0x80 | (icon & 0x3F)), 0};
-        ImFont *font = ImGui::GetFont();
-        const float size = ImGui::GetFontSize() * (highlight ? 1.6f : 1.3f);
-        const ImVec2 extent = font->CalcTextSizeA(size, FLT_MAX, 0.0f, text);
-        const ImVec2 pos(c.x - extent.x * 0.5f, c.y - extent.y * 0.5f);
-        const ImU32 outline = IM_COL32(0, 0, 0, 220);
-        for (const ImVec2 offset: {ImVec2(-1, 0), ImVec2(1, 0), ImVec2(0, -1), ImVec2(0, 1), ImVec2(-1, -1), ImVec2(1, 1)}) {
-            dl->AddText(font, size, ImVec2(pos.x + offset.x, pos.y + offset.y), outline, text);
-        }
-        dl->AddText(font, size, pos, color, text);
+        DrawGlyph(dl, c, track.icon, color, highlight ? 1.6f : 1.3f);
     } else if (track.aircraft) {
         const ImVec2 a(c.x, c.y - 6), b(c.x - 5, c.y + 4), d(c.x + 5, c.y + 4);
         dl->AddTriangleFilled(a, b, d, color);
@@ -330,7 +421,11 @@ void DrawMap(const Replay &r, const PlaybackMaps &maps, uint32_t now) {
     g_panV = std::clamp(g_panV, 0.0f, 1.0f - visible);
     ImGui::Image((ImTextureID) (intptr_t) baseTexture, size, ImVec2(g_panU, g_panV), ImVec2(g_panU + visible, g_panV + visible));
 
+    // An input surface over the map, so dragging pans the map instead of moving an undocked window
+    ImGui::SetCursorScreenPos(pos);
+    ImGui::InvisibleButton("##mapInput", size, ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonMiddle);
     const bool hovered = ImGui::IsItemHovered();
+    const bool dragging = ImGui::IsItemActive();
     ImGuiIO &io = ImGui::GetIO();
     if (hovered && io.MouseWheel != 0.0f) {
         const float lx = std::clamp((io.MousePos.x - pos.x) / size.x, 0.0f, 1.0f);
@@ -341,7 +436,7 @@ void DrawMap(const Replay &r, const PlaybackMaps &maps, uint32_t now) {
         g_panU = std::clamp(anchorU - lx * visible, 0.0f, 1.0f - visible);
         g_panV = std::clamp(anchorV - ly * visible, 0.0f, 1.0f - visible);
     }
-    if (hovered && (ImGui::IsMouseDragging(ImGuiMouseButton_Left) || ImGui::IsMouseDragging(ImGuiMouseButton_Middle))) {
+    if (dragging && (ImGui::IsMouseDragging(ImGuiMouseButton_Left) || ImGui::IsMouseDragging(ImGuiMouseButton_Middle))) {
         g_panU = std::clamp(g_panU - io.MouseDelta.x / size.x * visible, 0.0f, 1.0f - visible);
         g_panV = std::clamp(g_panV - io.MouseDelta.y / size.y * visible, 0.0f, 1.0f - visible);
     }
@@ -404,7 +499,7 @@ void DrawMap(const Replay &r, const PlaybackMaps &maps, uint32_t now) {
         }
         if (line.size() >= 2) {
             dl->AddPolyline(line.data(), static_cast<int>(line.size()), WithAlpha(UnitColor(r, t.pid), t.aircraft ? 0.35f : 0.55f),
-                            ImDrawFlags_None, t.aircraft ? 1.0f : 1.8f);
+                            ImDrawFlags_None, TrailThickness(t.aircraft));
         }
     }
 
@@ -416,6 +511,50 @@ void DrawMap(const Replay &r, const PlaybackMaps &maps, uint32_t now) {
             const bool recent = now - k.timeMs < 10000;
             DrawCross(dl, toScreen(k.x, k.z), recent ? 6.0f : 3.5f, WithAlpha((k.victimPid == r.recorderPid ? UnitColor(r, k.victimPid) : KillSideColor(r, k, false)), recent ? 1.0f : 0.7f),
                       recent ? 2.5f : 1.5f);
+        }
+    }
+
+    const replay_parser::Store *hoveredStore = nullptr;
+    float hoveredStoreDist = 10.0f;
+    for (const auto &s: r.stores) {
+        if (!g_ordnance.Shows(s.kind) || now < s.launchMs || now > s.endMs + STORE_IMPACT_MS) {
+            continue;
+        }
+        const ImVec4 color = StoreColor(r, s);
+        float x, z, y;
+        if (now > s.endMs) {
+            if (StorePositionAt(s, s.endMs, x, z, y)) {
+                const float f = float(now - s.endMs) / float(STORE_IMPACT_MS);
+                dl->AddCircleFilled(toScreen(x, z), 4.0f + 10.0f * f, IM_COL32(255, 150, 40, int(200 * (1.0f - f))));
+            }
+            continue;
+        }
+        line.clear();
+        const uint32_t from = now > s.launchMs + STORE_TRAIL_MS ? now - STORE_TRAIL_MS : s.launchMs;
+        for (const auto &p: s.points) {
+            if (p.timeMs >= from && p.timeMs <= now) {
+                AppendTrailPoint(line, toScreen(p.x, p.z));
+            }
+        }
+        if (StorePositionAt(s, now, x, z, y)) {
+            const ImVec2 c = toScreen(x, z);
+            line.push_back(c);
+            if (line.size() >= 2) {
+                dl->AddPolyline(line.data(), static_cast<int>(line.size()), WithAlpha(color, 0.6f), ImDrawFlags_None, 1.0f);
+            }
+            // heading: from a moment before to a moment after, on screen
+            float ax, az, ay, bx, bz, by;
+            StorePositionAt(s, now > s.launchMs + 150 ? now - 150 : s.launchMs, ax, az, ay);
+            StorePositionAt(s, std::min(now + 150, s.endMs), bx, bz, by);
+            const ImVec2 sa = toScreen(ax, az), sb = toScreen(bx, bz);
+            DrawStoreGlyph(dl, s.kind, ImVec2(c.x - (sb.x - sa.x), c.y - (sb.y - sa.y)), c, WithAlpha(color, 1.0f));
+            if (hovered) {
+                const float d = std::hypot(io.MousePos.x - c.x, io.MousePos.y - c.y);
+                if (d < hoveredStoreDist) {
+                    hoveredStoreDist = d;
+                    hoveredStore = &s;
+                }
+            }
         }
     }
 
@@ -447,7 +586,9 @@ void DrawMap(const Replay &r, const PlaybackMaps &maps, uint32_t now) {
     DrawTicketOverlay(dl, r, now, pos, ImVec2(pos.x + size.x, pos.y + size.y));
     dl->PopClipRect();
 
-    if (hoveredTrack) {
+    if (hoveredStore && (!hoveredTrack || hoveredStoreDist < hoveredDist)) {
+        StoreTooltip(r, *hoveredStore);
+    } else if (hoveredTrack) {
         const auto *p = r.findPlayer(hoveredTrack->pid);
         ImGui::SetTooltip("%s\n%s", p ? p->name.c_str() : "?", replay_parser::VehicleName(hoveredTrack->vehicle).c_str());
     }
@@ -563,6 +704,7 @@ void DrawPlaybackWindow() {
     if (g_shownReplayId != file->id) {
         g_shownReplayId = file->id;
         g_timeMs = 0.0;
+        g_followPid = -1;
         g_AppState.isPlaying = false;
         FrameBattleArea(maps);
         g_exportMessage.clear();
@@ -613,8 +755,63 @@ void DrawPlaybackWindow() {
     ImGui::SameLine();
     ImGui::Checkbox(tr("Names"), &g_showNames);
     ImGui::SameLine();
+    ImGui::Checkbox(tr("Ordnance"), &g_ordnance.show);
+    ImGui::SameLine(0, 2);
+    if (ImGui::ArrowButton("##ordnanceKinds", ImGuiDir_Down)) {
+        ImGui::OpenPopup("OrdnanceKinds");
+    }
+    if (ImGui::BeginPopup("OrdnanceKinds")) {
+        ImGui::Checkbox(tr("Rockets and missiles"), &g_ordnance.rockets);
+        ImGui::Checkbox(tr("Bombs"), &g_ordnance.bombs);
+        ImGui::Checkbox(tr("Jettisoned stores"), &g_ordnance.other);
+        ImGui::EndPopup();
+    }
+    ImGui::SameLine();
     if (g_mode3d) {
-        ImGui::Checkbox(tr("Follow me"), &g_followRecorder);
+        const Player *followed = g_followPid >= 0 ? r.findPlayer(g_followPid) : nullptr;
+        ImGui::SetNextItemWidth(170);
+        if (ImGui::BeginCombo("##follow", followed ? followed->name.c_str() : tr("Free camera"))) {
+            if (ImGui::Selectable(tr("Free camera"), !followed)) {
+                g_followPid = -1;
+            }
+            // By team, the recorder first, then by name
+            std::vector<const Player *> players;
+            for (const auto &p: r.players) {
+                if (p.team == 1 || p.team == 2) {
+                    players.push_back(&p);
+                }
+            }
+            const Player *recorder = r.findPlayer(r.recorderPid);
+            const int ownTeam = recorder ? recorder->team : 1;
+            std::sort(players.begin(), players.end(), [&](const Player *a, const Player *b) {
+                const bool aOwn = a->team == ownTeam, bOwn = b->team == ownTeam;
+                if (aOwn != bOwn) {
+                    return aOwn;
+                }
+                if ((a->pid == r.recorderPid) != (b->pid == r.recorderPid)) {
+                    return a->pid == r.recorderPid;
+                }
+                return a->name < b->name;
+            });
+            int lastTeam = -1;
+            for (const Player *p: players) {
+                if (p->team != lastTeam) {
+                    ImGui::SeparatorText(TeamSideName(r, p->team));
+                    lastTeam = p->team;
+                }
+                ImGui::PushID(p->pid);
+                ImGui::PushStyleColor(ImGuiCol_Text, UnitColor(r, p->pid));
+                if (ImGui::Selectable(p->name.c_str(), g_followPid == p->pid)) {
+                    g_followPid = p->pid;
+                }
+                ImGui::PopStyleColor();
+                ImGui::PopID();
+            }
+            ImGui::EndCombo();
+        }
+        if (ImGui::IsItemHovered()) {
+            ImGui::SetTooltip(tr("Keep the camera on this player"));
+        }
 
         ImGui::SameLine();
         ImGui::SetNextItemWidth(110);
@@ -664,8 +861,9 @@ void DrawPlaybackWindow() {
             options.kills = g_showKills;
             options.zones = g_showZones;
             options.names = g_showNames;
+            options.ordnance = g_ordnance;
             options.exaggeration = g_heightExaggeration;
-            options.followRecorder = g_followRecorder;
+            options.followPid = g_followPid;
             DrawPlayback3D(r, file->id, maps, now, options);
         } else {
             DrawMap(r, maps, now);
@@ -775,7 +973,7 @@ bool ExportReplayPlot(const Replay &r, std::string &outPath, std::string &error)
                 continue;
             }
             setColor(UnitColor(r, t.pid), t.aircraft ? 0.4f : 0.75f);
-            const float width = t.aircraft ? 1.0f : thick;
+            const float width = std::max(1.0f, TrailThickness(t.aircraft) / 1.8f * (t.aircraft ? 1.8f : thick));
             for (float o = -width * 0.5f; o <= width * 0.5f + 0.01f; o += 1.0f) {
                 shifted.assign(pts.begin(), pts.end());
                 for (auto &p: shifted) {

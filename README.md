@@ -52,7 +52,3 @@ WT-Plotter is a lightweight application designed to parse and display informatio
 ## Disclaimer
 
 This project is not affiliated with or endorsed by Gaijin Entertainment. War Thunder is a registered trademark of Gaijin Entertainment. All rights reserved.
-
----
-
-Feel free to contribute, report issues, or suggest improvements! Your feedback helps make WT-Plotter better for the War Thunder community.

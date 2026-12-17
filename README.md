@@ -2,8 +2,6 @@
 
 WT-Plotter is a lightweight application designed to parse and display information from War Thunder replay files, including older versions. Special thanks to HUGE community of developers dedicated to make sense of War Thunder's messy code!
 
-**Note:** This project is still under active development. Some features may be incomplete or contain bugss. Feedback and contributions are welcome!
-
 ---
 
 ## Key Features

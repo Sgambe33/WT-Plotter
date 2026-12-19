@@ -54,6 +54,15 @@
    "originZ": -130944.03125,
    "width": 1024
   },
+  "air_denmark": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 144.84957885742188,
+   "minHeight": -245.8746337890625,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
   "air_denmark_lmesh": {
    "cellSize": 127.96875,
    "height": 1024,
@@ -160,6 +169,15 @@
    "minHeight": -19.99848747253418,
    "originX": -32736.015625,
    "originZ": -32736.015625,
+   "width": 1024
+  },
+  "air_northern_islands": {
+   "cellSize": 256.0,
+   "height": 1024,
+   "maxHeight": 1199.048828125,
+   "minHeight": -178.52301025390625,
+   "originX": -130976.0,
+   "originZ": -130976.0,
    "width": 1024
   },
   "air_pyrenees": {
@@ -1179,6 +1197,15 @@
    "originZ": -32736.015625,
    "width": 1024
   },
+  "avg_rheinland_snow": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 41.475074768066406,
+   "minHeight": 2.5433273315429688,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
   "avg_sector_montmedy": {
    "cellSize": 4.0,
    "height": 1024,
@@ -1477,12 +1504,12 @@
    "width": 1024
   },
   "avn_alps_fjord": {
-   "cellSize": 8.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 90.45307159423828,
-   "minHeight": -200.50450134277344,
-   "originX": 2.0,
-   "originZ": 2.0,
+   "maxHeight": 2499.98046875,
+   "minHeight": -294.06219482421875,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_alps_fjord_lmesh": {
@@ -1495,12 +1522,12 @@
    "width": 1024
   },
   "avn_arabian_north_coast": {
-   "cellSize": 4.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 50.57810974121094,
-   "minHeight": -200.50384521484375,
-   "originX": 1.0,
-   "originZ": 1.0,
+   "maxHeight": 4032.34375,
+   "minHeight": -285.29052734375,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_arabian_north_coast_lmesh": {
@@ -1522,12 +1549,12 @@
    "width": 1024
   },
   "avn_blacksea_port": {
-   "cellSize": 4.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 281.19134521484375,
-   "minHeight": -200.50738525390625,
-   "originX": 1.0,
-   "originZ": 1.0,
+   "maxHeight": 794.0927124023438,
+   "minHeight": -292.38873291015625,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_blacksea_port_lmesh": {
@@ -1576,12 +1603,12 @@
    "width": 1024
   },
   "avn_fiji": {
-   "cellSize": 8.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 46.203094482421875,
-   "minHeight": -200.5037841796875,
-   "originX": -4094.0,
-   "originZ": -4094.0,
+   "maxHeight": 644.03515625,
+   "minHeight": -294.1471862792969,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_fiji_lmesh": {
@@ -1600,6 +1627,15 @@
    "minHeight": -200.50006103515625,
    "originX": -32736.015625,
    "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_franz_josef_land": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 1241.9375,
+   "minHeight": -298.1954345703125,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_franz_josef_land_lmesh": {
@@ -1630,12 +1666,12 @@
    "width": 1024
   },
   "avn_ice_port": {
-   "cellSize": 8.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 111.84762573242188,
-   "minHeight": -200.50479125976562,
-   "originX": -4094.0,
-   "originZ": -4094.0,
+   "maxHeight": 2295.71826171875,
+   "minHeight": -280.67340087890625,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_ice_port_lmesh": {
@@ -1669,7 +1705,7 @@
    "cellSize": 64.0,
    "height": 1024,
    "maxHeight": 1270.5809326171875,
-   "minHeight": -287.41448974609375,
+   "minHeight": -287.37347412109375,
    "originX": -32752.0,
    "originZ": -32752.0,
    "width": 1024
@@ -1701,6 +1737,15 @@
    "originZ": -16352.015624046326,
    "width": 512
   },
+  "avn_new_zeland_cape": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 3638.21875,
+   "minHeight": -294.84130859375,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
+  },
   "avn_north_sea": {
    "cellSize": 8.0,
    "height": 1024,
@@ -1720,12 +1765,12 @@
    "width": 1024
   },
   "avn_northwestern_islands": {
-   "cellSize": 4.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 57.398414611816406,
-   "minHeight": -52.989501953125,
-   "originX": 1.0,
-   "originZ": 1.0,
+   "maxHeight": 56.745052337646484,
+   "minHeight": -163.84327697753906,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_northwestern_islands_lmesh": {
@@ -1774,12 +1819,12 @@
    "width": 1024
   },
   "avn_phang_nga_bay_islands": {
-   "cellSize": 4.0,
+   "cellSize": 64.0,
    "height": 1024,
-   "maxHeight": 139.40621948242188,
-   "minHeight": -200.50523376464844,
-   "originX": 1.0,
-   "originZ": 1.0,
+   "maxHeight": 585.4335327148438,
+   "minHeight": -294.01348876953125,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "avn_phang_nga_bay_islands_lmesh": {
@@ -1816,6 +1861,15 @@
    "minHeight": -59.95737838745117,
    "originX": -32736.015625,
    "originZ": -32736.015625,
+   "width": 1024
+  },
+  "avn_volcanic_island": {
+   "cellSize": 16.0,
+   "height": 1024,
+   "maxHeight": 355.29486083984375,
+   "minHeight": -206.15609741210938,
+   "originX": -8188.0,
+   "originZ": -8188.0,
    "width": 1024
   },
   "avn_volcanic_island_lmesh": {
@@ -1863,6 +1917,15 @@
    "originZ": -32736.015625,
    "width": 1024
   },
+  "dover_strait": {
+   "cellSize": 128.0,
+   "height": 1024,
+   "maxHeight": 271.71331787109375,
+   "minHeight": -168.9147186279297,
+   "originX": -65488.0,
+   "originZ": -65488.0,
+   "width": 1024
+  },
   "dover_strait_lmesh": {
    "cellSize": 127.96875,
    "height": 1024,
@@ -1889,6 +1952,24 @@
    "originX": -2032.0078125,
    "originZ": -2032.0078125,
    "width": 256
+  },
+  "firing_range_snow": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 502.00762939453125,
+   "minHeight": 152.30307006835938,
+   "originX": 1.0,
+   "originZ": 1.0,
+   "width": 1024
+  },
+  "guadalcanal": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 1975.390625,
+   "minHeight": -299.7897033691406,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
   },
   "guadalcanal_lmesh": {
    "cellSize": 63.96875,
@@ -1917,11 +1998,20 @@
    "originZ": -1023.5,
    "width": 1024
   },
+  "hangar_field_showroom": {
+   "cellSize": 2.0,
+   "height": 1024,
+   "maxHeight": 52.310035705566406,
+   "minHeight": -17.775020599365234,
+   "originX": -1023.5,
+   "originZ": -1023.5,
+   "width": 1024
+  },
   "hangar_field_winter": {
    "cellSize": 2.0,
    "height": 1024,
-   "maxHeight": 107.7377700805664,
-   "minHeight": -10.453482627868652,
+   "maxHeight": 107.73728942871094,
+   "minHeight": -18.033187866210938,
    "originX": -1023.5,
    "originZ": -1023.5,
    "width": 1024
@@ -1960,6 +2050,15 @@
    "minHeight": -3.4968948364257812,
    "originX": -1023.25,
    "originZ": -1023.25,
+   "width": 1024
+  },
+  "hvg_eastern_europe": {
+   "cellSize": 4.0,
+   "height": 1024,
+   "maxHeight": 58.575904846191406,
+   "minHeight": -2.3814449310302734,
+   "originX": 1.5,
+   "originZ": 1.5,
    "width": 1024
   },
   "hvg_granitograd": {
@@ -2034,6 +2133,15 @@
    "originZ": -32736.0078125,
    "width": 1024
   },
+  "malta": {
+   "cellSize": 40.0,
+   "height": 1024,
+   "maxHeight": 660.8984375,
+   "minHeight": -299.18658447265625,
+   "originX": -20470.0,
+   "originZ": -20470.0,
+   "width": 1024
+  },
   "malta_lmesh": {
    "cellSize": 39.98046875,
    "height": 1024,
@@ -2097,6 +2205,15 @@
    "originZ": -32736.015625,
    "width": 1024
   },
+  "port_moresby": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 1296.8896484375,
+   "minHeight": -286.0368957519531,
+   "originX": -32752.0,
+   "originZ": -32752.0,
+   "width": 1024
+  },
   "port_moresby_lmesh": {
    "cellSize": 63.96875,
    "height": 1024,
@@ -2113,6 +2230,15 @@
    "minHeight": -41.881248474121094,
    "originX": -32736.015625,
    "originZ": -32736.015625,
+   "width": 1024
+  },
+  "saipan": {
+   "cellSize": 64.0,
+   "height": 1024,
+   "maxHeight": 607.9725952148438,
+   "minHeight": -286.84967041015625,
+   "originX": -32752.0,
+   "originZ": -32752.0,
    "width": 1024
   },
   "saipan_lmesh": {
